@@ -37,8 +37,9 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // Typed Name (Home)
-// The name is plain text in the HTML. Here it is split into one hidden span per letter,
-// then typed out with the cursor following the last letter shown.
+// Types the cout statement as code, then "renders" it: the syntax fades out and
+// the name appears in its page font, like the intro. The <h1> in the HTML is the
+// final state, so it is what shows without JS or with reduced motion.
 
 (function () {
     const name = document.getElementById("typed-name");
@@ -46,73 +47,59 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Reduced motion: show the full name at once (CSS keeps the cursor solid)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         name.classList.add("ready");
         return;
     }
 
-    const cursor = name.querySelector(".cursor");
-    const letters = [];
-    const walker = document.createTreeWalker(name, NodeFilter.SHOW_TEXT);
-    const textNodes = [];
+    // "pending" keeps the heading invisible (but in place) while the code is typed
+    name.classList.add("ready", "pending");
 
-    while (walker.nextNode()) {
-        textNodes.push(walker.currentNode);
+    const line = document.createElement("p");
+    line.className = "code code-line cout-line";
+    line.setAttribute("aria-hidden", "true");
+    name.parentNode.appendChild(line);
+
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+    line.appendChild(cursor);
+
+    // [class, text] pieces of: cout << "Murad Dashdamirov" << endl;
+    const pieces = [
+        ["syntax", "cout "],
+        ["syntax tok-op", "<< "],
+        ["syntax tok-str", '"'],
+        ["output", name.getAttribute("aria-label")],
+        ["syntax tok-str", '"'],
+        ["syntax tok-op", " <<"],
+        ["syntax", " endl;"]
+    ];
+
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function play() {
+        for (const [className, text] of pieces) {
+            const piece = document.createElement("span");
+            piece.className = className;
+            line.insertBefore(piece, cursor);
+
+            for (const char of text) {
+                piece.textContent += char;
+                await wait(60);
+            }
+        }
+
+        await wait(600);
+        line.classList.add("rendering");     // syntax fades out
+        await wait(400);
+        line.remove();
+        name.classList.remove("pending");    // name appears in its page font
     }
 
-    textNodes.forEach(node => {
-        const fragment = document.createDocumentFragment();
-        for (const char of node.textContent) {
-            const span = document.createElement("span");
-            span.className = "letter";
-            span.setAttribute("aria-hidden", "true");
-            span.textContent = char;
-            fragment.appendChild(span);
-            letters.push(span);
-        }
-        node.replaceWith(fragment);
-    });
-
-    if (letters.length === 0) {
-        name.classList.add("ready");
-        return;
+    // While the intro is up, wait for it to finish before typing
+    if (document.documentElement.classList.contains("intro-playing")) {
+        document.addEventListener("intro:done", () => setTimeout(play, 500), { once: true });
+    } else {
+        setTimeout(play, 250);
     }
-
-    letters[0].before(cursor);
-    name.classList.add("ready", "typing");
-
-    let i = 0;
-    setTimeout(function typeNext() {
-        letters[i].classList.add("shown");
-        letters[i].after(cursor);
-        i++;
-
-        if (i < letters.length) {
-            setTimeout(typeNext, 75);
-        } else {
-            name.classList.remove("typing"); // cursor starts blinking
-        }
-    }, 250);
 })();
-
-// Age Calculator
-
-var dob = new Date("03/11/2008");
-//calculate month difference from current date in time
-var month_diff = Date.now() - dob.getTime();
-
-//convert the calculated difference in date format
-var age_dt = new Date(month_diff); 
-
-//extract year from date    
-var year = age_dt.getUTCFullYear();
-
-//now calculate the age of the user
-var age = Math.abs(year - 1970);
-
-//display the calculated age (only Home has an #age element)
-var ageElement = document.getElementById('age');
-if (ageElement) {
-    ageElement.textContent = "(" + age + " years old" + ")";
-}
