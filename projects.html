@@ -18,6 +18,7 @@
 
     <!-- Custom Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
@@ -30,11 +31,9 @@
 
     <!-- Navbar -->
     <nav id="navbar" class="navbar" aria-label="Main">
-        <a class="navbar-item" href="contact.html"><span class="tok-op">&amp;</span>contact</a>
-        <a class="navbar-item" href="projects.html"><span class="tok-op">&amp;</span>projects</a>
         <a class="logo-link" href="index.html"><img class="logo" src="images/ABM! - Logo (Transparent).png" alt="ABM! home"></a>
-        <a class="navbar-item" href="dummy1.html"><span class="tok-op">&amp;</span>dummy1</a>
-        <a class="navbar-item" href="dummy2.html"><span class="tok-op">&amp;</span>dummy2</a>
+        <a class="navbar-item" href="projects.html"><span class="tok-op">&amp;</span>projects</a>
+        <a class="navbar-item" href="contact.html"><span class="tok-op">&amp;</span>contact</a>
     </nav>
 
     <!-- Main Contents -->
@@ -42,27 +41,39 @@
 
         <p class="code code-line class-open" aria-hidden="true" style="--i: 0"><span class="tok-kw">class</span> <span class="tok-type">Projects</span> {</p>
         <p class="code code-line" aria-hidden="true" style="--i: 1"><span class="tok-kw">public</span>:</p>
-        <h1 class="page-title indent-1" style="--i: 2">Hello World!</h1>
-        <p class="code code-line indent-1" aria-hidden="true" style="--i: 3"><span class="tok-comment">// TODO: implement</span></p>
+        <h1 class="page-title indent-1" style="--i: 2">Projects</h1>
 
-        <section class="fn-block indent-1" style="--i: 4">
-            <p class="code code-line" aria-hidden="true"><span class="tok-kw">consteval auto</span> <span class="tok-fn">project_one</span>() <span class="tok-kw">const noexcept</span> <span class="tok-op">-&gt;</span> <span class="tok-type">Project</span> {</p>
+        <section class="fn-block indent-1" style="--i: 3">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">physics_engine</span>() {</p>
             <div class="project">
                 <figure class="media">
-                    <figcaption class="media-bar">// project_one.gif</figcaption>
-                    <div class="media-slot" role="img" aria-label="Placeholder for Project One media">// media goes here<br>project_one.gif</div>
+                    <figcaption class="media-bar">// physics_engine.gif</figcaption>
+                    <img src="https://raw.githubusercontent.com/Murad-D-11/Physics/main/docs/img/contact_normals.gif" alt="A boulder demolishing a brick castle, with contact normals drawn" loading="lazy">
                 </figure>
                 <div class="project-body">
-                    <h2 class="project-title">Project One</h2>
-                    <p class="code project-tagline"><span class="tok-comment">//</span> One-line summary goes here.</p>
-                    <p class="project-text">Lorem ipsum dolor sit amet. 33 corrupti aliquid est dolore molestiae ut optio rerum quo fugiat assumenda ut soluta nemo.</p>
-                    <ul class="tags">
-                        <li>tag_one</li>
-                        <li>tag_two</li>
-                    </ul>
+                    <h2 class="project-title">Physics Engine</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> 3D rigid bodies, from scratch.</p>
+                    <p class="project-text">A C++ physics engine that uses no physics libraries, with an interactive lab for running experiments and watching them live.</p>
+                    <ul class="tags"><li>C++17</li><li>OpenGL</li><li>Dear ImGui</li><li>CMake</li></ul>
                     <p class="project-links">
-                        <a href="#">source <span class="tok-op">-&gt;</span></a>
-                        <a href="#">demo <span class="tok-op">-&gt;</span></a>
+                        <a href="https://github.com/Murad-D-11/Physics">source <span class="tok-op">-&gt;</span></a>
+                    </p>
+                </div>
+            </div>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <section class="fn-block indent-1" style="--i: 4">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">solstice</span>() {</p>
+            <div class="project solo">
+                <div class="project-body">
+                    <h2 class="project-title">Solstice</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> Top 10 of 60+ teams, Velocity Blockchain Innovation Challenge.</p>
+                    <p class="project-text">Pays migrant domestic workers' pre-departure bills directly, repaid from the money they send home. Built by a team of four on Stellar testnet.</p>
+                    <ul class="tags"><li>Soroban</li><li>Stellar</li><li>Next.js</li><li>TypeScript</li></ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Murad-D-11/team-6-blockchain-innovation-challenge-project">source <span class="tok-op">-&gt;</span></a>
+                        <a href="https://team-6-blockchain-innovation-challe.vercel.app">demo <span class="tok-op">-&gt;</span></a>
                     </p>
                 </div>
             </div>
@@ -70,54 +81,22 @@
         </section>
 
         <section class="fn-block indent-1" style="--i: 5">
-            <p class="code code-line" aria-hidden="true"><span class="tok-kw">consteval auto</span> <span class="tok-fn">project_two</span>() <span class="tok-kw">const noexcept</span> <span class="tok-op">-&gt;</span> <span class="tok-type">Project</span> {</p>
-            <div class="project flip">
-                <figure class="media">
-                    <figcaption class="media-bar">// project_two.gif</figcaption>
-                    <div class="media-slot" role="img" aria-label="Placeholder for Project Two media">// media goes here<br>project_two.gif</div>
-                </figure>
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">robo_trials</span>() {</p>
+            <div class="project solo">
                 <div class="project-body">
-                    <h2 class="project-title">Project Two</h2>
-                    <p class="code project-tagline"><span class="tok-comment">//</span> One-line summary goes here.</p>
-                    <p class="project-text">Lorem ipsum dolor sit amet. 33 corrupti aliquid est dolore molestiae ut optio rerum quo fugiat assumenda ut soluta nemo.</p>
-                    <ul class="tags">
-                        <li>tag_one</li>
-                        <li>tag_two</li>
-                    </ul>
+                    <h2 class="project-title">Robo Trials: 8-Bit Chambers</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> A five-level 2D platformer.</p>
+                    <p class="project-text">Trampolines, jump orbs, ladders and spikes, with levels loaded from CSV tile maps.</p>
+                    <ul class="tags"><li>Python</li><li>Pygame</li></ul>
                     <p class="project-links">
-                        <a href="#">source <span class="tok-op">-&gt;</span></a>
-                        <a href="#">demo <span class="tok-op">-&gt;</span></a>
+                        <a href="https://github.com/Murad-D-11/platformer">source <span class="tok-op">-&gt;</span></a>
                     </p>
                 </div>
             </div>
             <p class="code code-line" aria-hidden="true">}</p>
         </section>
 
-        <section class="fn-block indent-1" style="--i: 6">
-            <p class="code code-line" aria-hidden="true"><span class="tok-kw">consteval auto</span> <span class="tok-fn">project_three</span>() <span class="tok-kw">const noexcept</span> <span class="tok-op">-&gt;</span> <span class="tok-type">Project</span> {</p>
-            <div class="project">
-                <figure class="media">
-                    <figcaption class="media-bar">// project_three.gif</figcaption>
-                    <div class="media-slot" role="img" aria-label="Placeholder for Project Three media">// media goes here<br>project_three.gif</div>
-                </figure>
-                <div class="project-body">
-                    <h2 class="project-title">Project Three</h2>
-                    <p class="code project-tagline"><span class="tok-comment">//</span> One-line summary goes here.</p>
-                    <p class="project-text">Lorem ipsum dolor sit amet. 33 corrupti aliquid est dolore molestiae ut optio rerum quo fugiat assumenda ut soluta nemo.</p>
-                    <ul class="tags">
-                        <li>tag_one</li>
-                        <li>tag_two</li>
-                    </ul>
-                    <p class="project-links">
-                        <a href="#">source <span class="tok-op">-&gt;</span></a>
-                        <a href="#">demo <span class="tok-op">-&gt;</span></a>
-                    </p>
-                </div>
-            </div>
-            <p class="code code-line" aria-hidden="true">}</p>
-        </section>
-
-        <p class="code code-line" aria-hidden="true" style="--i: 7">};</p>
+        <p class="code code-line" aria-hidden="true" style="--i: 6">};</p>
 
     </div>
 
