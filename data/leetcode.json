@@ -1,0 +1,48 @@
+{
+  "solved": {
+    "all": 92,
+    "easy": 36,
+    "medium": 54,
+    "hard": 2
+  },
+  "acceptance": 34.3,
+  "ranking": 1902997,
+  "contestRating": null,
+  "languages": [
+    {
+      "name": "C++",
+      "solved": 91
+    },
+    {
+      "name": "MySQL",
+      "solved": 1
+    }
+  ],
+  "topics": [
+    {
+      "name": "Array",
+      "solved": 47
+    },
+    {
+      "name": "Dynamic Programming",
+      "solved": 24
+    },
+    {
+      "name": "Depth-First Search",
+      "solved": 21
+    },
+    {
+      "name": "Breadth-First Search",
+      "solved": 21
+    },
+    {
+      "name": "Binary Search",
+      "solved": 17
+    },
+    {
+      "name": "Math",
+      "solved": 14
+    }
+  ],
+  "updated": "2026-12-21"
+}
