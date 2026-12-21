@@ -825,3 +825,59 @@ h1.page-title {
 h2.project-title {
     font-size: 2rem;
 }
+
+/* Blog list: date beside the post on wide screens, above it on phones */
+.post-list .contents-text {
+    margin: 0;
+}
+
+.post {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--od-guide);
+}
+
+.post-date {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    color: var(--od-punct);
+}
+
+@media (min-width: 700px) {
+    .post {
+        grid-template-columns: 11rem minmax(0, 1fr);
+    }
+}
+
+/* LeetCode stats */
+#leetcode .contents-text {
+    margin: 0 0 0.5rem;
+}
+
+#leetcode .stat-label {
+    margin-top: 1rem;
+    color: var(--od-punct);
+}
+
+/* Four links no longer fit beside the logo on narrow screens: logo gets its own row */
+@media (max-width: 640px) {
+    :root {
+        --navbar-h: 100px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        align-content: center;
+        column-gap: 14px;
+        row-gap: 0;
+    }
+
+    .logo-link {
+        flex-basis: 100%;
+        justify-content: center;
+        height: 44px;
+        margin-right: 0;
+    }
+}
