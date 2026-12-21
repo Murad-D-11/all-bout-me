@@ -825,3 +825,27 @@ h1.page-title {
 h2.project-title {
     font-size: 2rem;
 }
+
+/* Blog list: date beside the post on wide screens, above it on phones */
+.post-list .contents-text {
+    margin: 0;
+}
+
+.post {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--od-guide);
+}
+
+.post-date {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    color: var(--od-punct);
+}
+
+@media (min-width: 700px) {
+    .post {
+        grid-template-columns: 11rem minmax(0, 1fr);
+    }
+}
