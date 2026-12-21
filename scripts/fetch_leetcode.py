@@ -12,7 +12,9 @@ import urllib.request
 
 QUERY = """
 query stats($username: String!) {
+  allQuestionsCount { difficulty count }
   matchedUser(username: $username) {
+    userCalendar { streak totalActiveDays submissionCalendar }
     profile { ranking }
     submitStats {
       acSubmissionNum { difficulty count submissions }
@@ -50,19 +52,26 @@ def shape(data):
     total = {row["difficulty"]: row for row in user["submitStats"]["totalSubmissionNum"]}
     submissions = total["All"]["submissions"]
 
+    questions = {row["difficulty"]: row["count"] for row in data["allQuestionsCount"]}
+    calendar = user["userCalendar"]
+
     def top(rows, key, limit):
         rows = sorted(rows, key=lambda row: row["problemsSolved"], reverse=True)
         return [{"name": row[key], "solved": row["problemsSolved"]} for row in rows[:limit] if row["problemsSolved"]]
 
-    topics = [row for group in user["tagProblemCounts"].values() for row in group]
     contest = data.get("userContestRanking")
     return {
         "solved": {name.lower(): accepted[name]["count"] for name in ("All", "Easy", "Medium", "Hard")},
+        "total": {name.lower(): questions[name] for name in ("All", "Easy", "Medium", "Hard")},
         "acceptance": round(100 * accepted["All"]["submissions"] / submissions, 1) if submissions else None,
         "ranking": user["profile"]["ranking"],
         "contestRating": round(contest["rating"]) if contest else None,
         "languages": top(user["languageProblemCount"], "languageName", 5),
-        "topics": top(topics, "tagName", 6),
+        "skills": {level: top(rows, "tagName", 5) for level, rows in user["tagProblemCounts"].items()},
+        "activeDays": calendar["totalActiveDays"],
+        "streak": calendar["streak"],
+        # LeetCode sends this as a JSON string of {unix day: submissions} for the past year
+        "calendar": json.loads(calendar["submissionCalendar"]),
     }
 
 
