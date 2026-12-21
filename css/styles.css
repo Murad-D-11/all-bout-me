@@ -50,7 +50,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .contents {
     background-color: #393E46;
-    width: 75%;
+    width: min(960px, 100%);
     min-height: 100vh;
 }
 
@@ -67,7 +67,8 @@ h1, h2, h3, h4, h5, h6 {
 .contents-text {
     margin-left: 50px;
     margin-right: 50px;
-    font-family: 'Roboto Slab', serif;
+    font-family: var(--font-code);
+    font-size: 0.95rem;
     line-height: 2;
     color: #EEEEEE;
 }
@@ -88,33 +89,37 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.85rem;
 }
 
-/* Navbar: & links, logo in the middle */
+/* Navbar: slim and dark, logo left, links right. Yellow is kept for accents. */
 
 .navbar {
-    --navbar-font: 1.3rem;
+    --navbar-font: 1rem;
     top: 0;
     height: var(--navbar-h);
     width: 100%;
     box-sizing: border-box;
-    padding: 0 16px;
+    padding: 0 24px;
     position: fixed;
     z-index: 10;
-    background-color: #FFD369;
+    background-color: var(--navbar-bg);
+    border-bottom: 1px solid var(--od-guide);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 30px;
+    gap: 28px;
     view-transition-name: navbar;
 }
 
 .logo-link {
     display: flex;
     flex-shrink: 0;
+    margin-right: auto;
 }
 
+/* The logo file is black on transparent, and has wide empty margins */
 .logo {
-    width: 200px;
-    height: auto;
+    width: 110px;
+    height: 100%;
+    object-fit: cover;
+    filter: invert(1);
 }
 
 .navbar-item {
@@ -125,14 +130,12 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-code);
     font-variant-ligatures: normal;
     font-size: var(--navbar-font);
-    font-weight: 700;
     white-space: nowrap;
-    color: black;
+    color: #EEEEEE;
 }
 
-/* The & in a darker operator teal: #56b6c2 is unreadable on the yellow bar */
 .navbar-item .tok-op {
-    color: #0f5f68;
+    color: var(--od-operator);
 }
 
 /* underline default state */
@@ -141,11 +144,10 @@ h1, h2, h3, h4, h5, h6 {
     position: absolute;
     width: 100%;
     transform: scaleX(0);
-    height: 5px;
-    bottom: 2px;
+    height: 2px;
+    bottom: 6px;
     left: 0;
-    border-radius: 5px;
-    background-color: black;
+    background-color: var(--accent);
     transform-origin: bottom right;
     transition: transform 0.25s ease-out;
 }
@@ -226,7 +228,9 @@ h1, h2, h3, h4, h5, h6 {
     --font-code: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
     /* Height of the fixed navbar; the first line of every page sits below it */
-    --navbar-h: 105px;
+    --navbar-h: 64px;
+    --navbar-bg: #1b1f27;   /* also the intro background */
+    --accent: #FFD369;
 }
 
 /* Code text */
@@ -333,7 +337,7 @@ h1, h2, h3, h4, h5, h6 {
     margin-left: 2px;
     margin-right: -5px;
     vertical-align: -0.12em;
-    background-color: #FFD369;
+    background-color: #EEEEEE;
     animation: cursor-blink 1s step-end infinite;
 }
 
@@ -473,7 +477,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .project-text {
     margin: 0 0 1rem;
-    font-family: 'Roboto Slab', serif;
+    font-family: var(--font-code);
+    font-size: 0.9rem;
     line-height: 1.8;
     color: #EEEEEE;
 }
@@ -514,64 +519,15 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
-/* Navbar: shrink in steps so it always fits on one row (two rows on the smallest phones) */
-@media (max-width: 859px) {
-    :root {
-        --navbar-h: 90px;
-    }
-
+@media (max-width: 420px) {
     .navbar {
-        --navbar-font: 1rem;
-        gap: 20px;
-    }
-
-    .logo {
-        width: 140px;
-    }
-}
-
-@media (max-width: 600px) {
-    :root {
-        --navbar-h: 64px;
-    }
-
-    .navbar {
-        --navbar-font: 0.8rem;
-        gap: 12px;
-        padding: 0 8px;
+        --navbar-font: 0.85rem;
+        padding: 0 12px;
+        gap: 14px;
     }
 
     .logo {
         width: 80px;
-    }
-
-    .navbar-item::after {
-        height: 3px;
-        bottom: 8px;
-    }
-}
-
-@media (max-width: 420px) {
-    :root {
-        --navbar-h: 100px;
-    }
-
-    /* Logo on its own row, links below it */
-    .navbar {
-        flex-wrap: wrap;
-        align-content: center;
-        row-gap: 0;
-        gap: 0 14px;
-    }
-
-    .logo-link {
-        order: -2;
-    }
-
-    .navbar::before {
-        content: '';
-        order: -1;
-        flex-basis: 100%;
     }
 }
 
@@ -645,4 +601,227 @@ h1, h2, h3, h4, h5, h6 {
     .media:hover {
         transform: none;
     }
+}
+
+/* Projects without media use one column */
+.project.solo {
+    grid-template-columns: 1fr;
+}
+
+.code-page .about {
+    font-size: 1rem;
+}
+
+/* ==========================================================
+   Intro animation (engines/intro.js)
+   ========================================================== */
+
+/* Covers the page until intro.js takes over. Lifts itself if the script never runs. */
+html.intro-pending body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--navbar-bg);
+    animation: intro-backstop 0s 4s forwards;
+}
+
+@keyframes intro-backstop {
+    to { visibility: hidden; }
+}
+
+html.intro-playing body {
+    overflow: hidden;
+}
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--navbar-bg);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    transition: transform 0.6s ease-in-out, opacity 0.25s ease 0.4s;
+}
+
+/* Shrinks upwards until only a navbar-sized strip is left, then fades */
+.intro.leaving {
+    transform: translateY(calc(var(--navbar-h) - 100%));
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro.leaving .intro-stage,
+.intro.leaving .intro-skip {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Fixed height and top alignment, so finished lines don't jump as new ones appear */
+.intro-stage {
+    width: min(760px, 100%);
+    min-height: 16rem;
+}
+
+.intro-line {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-code);
+    font-variant-ligatures: normal;
+    font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+    line-height: 1.6;
+    color: #EEEEEE;
+    transition: font-size 0.3s ease;
+}
+
+.tok-punct { color: var(--od-punct); }
+
+.intro-tag {
+    transition: opacity 0.25s ease;
+}
+
+.intro-line.rendering .intro-tag {
+    opacity: 0;
+}
+
+.intro-line.rendering .cursor {
+    display: none;
+}
+
+.intro-h1.rendered {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 11vw, 5.5rem);
+    line-height: 1.15;
+}
+
+.intro-p.rendered {
+    font-family: var(--font-code);
+    font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+    color: var(--od-punct);
+}
+
+.intro-skip {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    color: var(--od-punct);
+    background: none;
+    border: 1px solid var(--od-guide);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+    border-color: var(--accent);
+    color: #EEEEEE;
+}
+
+/* Home: #include lines, then the name printed by a cout statement */
+.class-head {
+    margin-top: 1.5rem;
+}
+
+/* The heading and the typed code share one grid cell, so nothing jumps when they swap */
+.greet-output {
+    display: grid;
+    align-items: center;
+}
+
+.greet-output > * {
+    grid-area: 1 / 1;
+}
+
+.greet-output .typed-name {
+    margin: 0;
+    text-align: left;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    transition: opacity 0.4s ease;
+}
+
+.greet-output .typed-name.pending {
+    opacity: 0;
+}
+
+.cout-line .output {
+    color: #EEEEEE;
+}
+
+.cout-line .syntax {
+    transition: opacity 0.3s ease;
+}
+
+.cout-line.rendering .syntax,
+.cout-line.rendering .cursor {
+    opacity: 0;
+    animation: none;
+}
+
+/* The C++ is background texture: faded, so the content is read first.
+   The cout line stays full strength while it types. */
+.code-page .code-line:not(.cout-line) {
+    opacity: 0.4;
+}
+
+/* "// Sub-subheading": only the slashes take the comment colour */
+.comment-head {
+    margin: 2rem 0 1rem;
+    font-family: var(--font-code);
+    font-size: 1rem;
+    color: #EEEEEE;
+}
+
+/* Photo above the text on phones, beside it on wider screens */
+.story {
+    display: grid;
+    gap: 1.25rem 2rem;
+    align-items: center;
+}
+
+.story .media {
+    width: min(100%, 280px);
+}
+
+.story .media-slot,
+.story .media > img {
+    aspect-ratio: 4 / 5;
+}
+
+.story .contents-text {
+    margin: 0;
+}
+
+@media (min-width: 700px) {
+    .story {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+}
+
+.text-link {
+    color: var(--od-function);
+    text-decoration: underline;
+}
+
+/* Main headers share the font of the name on the home page */
+h1.page-title,
+h2.project-title,
+h1.under-construction,
+h1.error-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+}
+
+h1.page-title {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+h2.project-title {
+    font-size: 2rem;
 }
