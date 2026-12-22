@@ -6,13 +6,13 @@
     "hard": 2
   },
   "total": {
-    "all": 4151,
+    "all": 4152,
     "easy": 982,
     "medium": 2166,
-    "hard": 1003
+    "hard": 1004
   },
   "acceptance": 34.3,
-  "ranking": 1902997,
+  "ranking": 1872170,
   "contestRating": null,
   "languages": [
     {
@@ -167,5 +167,5 @@
     "1797724800": 1,
     "1797811200": 7
   },
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }
