@@ -1,5 +1,5 @@
 // Draws the LeetCode stats saved in data/leetcode.json (see scripts/fetch_leetcode.py)
-// as cards modelled on a LeetCode profile page.
+// in the site's own type: figures, one bar, the year's activity and a short list of topics.
 // If the file can't be loaded, the "coming soon" text in the HTML stays.
 
 (async function () {
@@ -20,7 +20,7 @@
     }
 
     const PROFILE = "https://leetcode.com/u/MuradWaterlooSWE/";
-    const LEVELS = [["easy", "Easy"], ["medium", "Med."], ["hard", "Hard"]];
+    const LEVELS = [["easy", "easy"], ["medium", "medium"], ["hard", "hard"]];
     const number = value => value.toLocaleString("en-US");
 
     function add(parent, tag, className, text) {
@@ -31,72 +31,37 @@
         return element;
     }
 
-    function svg(parent, tag, attributes) {
-        const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
-        Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
-        parent.appendChild(element);
-        return element;
-    }
-
     box.textContent = "";
     box.classList.add("lc");
 
-    // Header: handle and rank
-    const header = add(box, "div", "lc-card lc-header");
-    const handle = add(header, "a", "lc-handle", "MuradWaterlooSWE");
-    handle.href = PROFILE;
-    if (stats.ranking) {
-        const rank = add(header, "span", "lc-muted", "Rank ");
-        add(rank, "b", "", number(stats.ranking));
-    }
-
-    // Solved ring: a 270 degree track split by how many questions each difficulty has
-    const solved = add(box, "div", "lc-card lc-solved");
-    const ring = add(solved, "div", "lc-ring");
-    const picture = svg(ring, "svg", { viewBox: "0 0 120 120", "aria-hidden": "true" });
-    const radius = 52;
-    const length = 2 * Math.PI * radius;
-    const sweep = length * 0.75;
-    const gap = 4;
-    let start = 0;
-
-    LEVELS.forEach(([level]) => {
-        const share = sweep * stats.total[level] / stats.total.all;
-        const track = share - gap;
-        const done = Math.max(3, track * stats.solved[level] / stats.total[level]);
-        [[track, "lc-track"], [done, "lc-arc"]].forEach(([size, kind]) => {
-            svg(picture, "circle", {
-                cx: 60, cy: 60, r: radius,
-                class: kind + " lc-" + level,
-                "stroke-dasharray": size + " " + length,
-                "stroke-dashoffset": -start,
-                transform: "rotate(135 60 60)"
-            });
-        });
-        start += share;
-    });
-
-    const centre = add(ring, "div", "lc-centre");
-    const count = add(centre, "div", "lc-count", String(stats.solved.all));
-    add(count, "small", "", "/" + number(stats.total.all));
-    add(centre, "div", "lc-check", "Solved");
-
-    const tiles = add(solved, "div", "lc-tiles");
-    LEVELS.forEach(([level, label]) => {
-        const tile = add(tiles, "div", "lc-tile");
-        add(tile, "div", "lc-label lc-" + level, label);
-        add(tile, "div", "lc-value", stats.solved[level] + "/" + number(stats.total[level]));
-    });
-
-    if (stats.acceptance !== null) {
-        const facts = add(solved, "div", "lc-facts lc-muted", "Acceptance ");
-        add(facts, "b", "", stats.acceptance + "%");
-    }
-
-    // Activity heatmap: one column per week, ending today
-    const activity = add(box, "div", "lc-card lc-activity");
+    // The headline figures
     const day = 86400;
     const today = Math.floor(Date.now() / 1000 / day) * day;
+    const figures = add(box, "dl", "lc-figures");
+    [
+        [stats.solved.all, "problems solved"],
+        [stats.streak, "day best streak"],
+        [stats.activeDays, "active days"],
+        [stats.acceptance === null ? null : stats.acceptance + "%", "acceptance"]
+    ].forEach(([value, label]) => {
+        if (value === null || value === undefined) return;
+        const figure = add(figures, "div", "");
+        add(figure, "dt", "", label);
+        add(figure, "dd", "", String(value));
+    });
+
+    // One bar: how the solved problems split by difficulty
+    const bar = add(box, "div", "lc-bar");
+    bar.setAttribute("aria-hidden", "true");
+    const legend = add(box, "p", "lc-legend");
+    LEVELS.forEach(([level, label]) => {
+        add(bar, "span", "lc-" + level).style.flexGrow = stats.solved[level];
+        const entry = add(legend, "span", "lc-" + level);
+        add(entry, "b", "", String(stats.solved[level]));
+        entry.append(" " + label);
+    });
+
+    // Activity: one column per week, ending today
     let first = today - 364 * day;
     first -= new Date(first * 1000).getUTCDay() * day;    // back to a Sunday
 
@@ -105,13 +70,7 @@
         if (Number(time) >= today - 364 * day) submissions += n;
     });
 
-    const summary = add(activity, "div", "lc-activity-head");
-    const total = add(summary, "span", "");
-    add(total, "b", "", number(submissions));
-    total.append(" submissions in the past one year");
-    add(summary, "span", "lc-muted", `Total active days: ${stats.activeDays} \u00b7 Max streak: ${stats.streak}`);
-
-    const scroller = add(activity, "div", "lc-scroll");
+    const scroller = add(box, "div", "lc-scroll");
     const grid = add(scroller, "div", "lc-heatmap");
     grid.setAttribute("role", "img");
     grid.setAttribute("aria-label", `${submissions} submissions in the past year`);
@@ -121,34 +80,27 @@
         const cell = add(grid, "span", "lc-day lc-heat-" + heat);
         cell.title = `${n} submissions on ${new Date(time * 1000).toISOString().slice(0, 10)}`;
     }
-    scroller.scrollLeft = scroller.scrollWidth;    // newest weeks visible on narrow screens
+    add(box, "p", "lc-caption", `${number(submissions)} submissions in the past year`);
 
-    // Languages and skills
-    const bottom = add(box, "div", "lc-columns");
-
-    const languages = add(bottom, "div", "lc-card");
-    add(languages, "h3", "lc-title", "Languages");
-    stats.languages.forEach(item => {
-        const row = add(languages, "div", "lc-row");
-        add(row, "span", "lc-pill", item.name);
-        const amount = add(row, "span", "lc-muted");
-        add(amount, "b", "", String(item.solved));
-        amount.append(item.solved === 1 ? " problem solved" : " problems solved");
-    });
-
-    const skills = add(bottom, "div", "lc-card");
-    add(skills, "h3", "lc-title", "Skills");
-    [["advanced", "Advanced"], ["intermediate", "Intermediate"], ["fundamental", "Fundamental"]].forEach(([level, label]) => {
-        const items = stats.skills[level] || [];
+    // What was practised, and in which language
+    const topics = add(box, "dl", "lc-topics");
+    const line = (label, items) => {
         if (items.length === 0) return;
-        add(skills, "div", "lc-group lc-group-" + level, label);
-        const list = add(skills, "div", "lc-tags");
+        add(topics, "dt", "", label);
+        const list = add(topics, "dd", "");
         items.forEach(item => {
-            const tag = add(list, "span", "lc-tag");
-            add(tag, "span", "lc-pill", item.name);
-            add(tag, "span", "lc-muted", "x" + item.solved);
+            const entry = add(list, "span", "", item.name + " ");
+            add(entry, "small", "", String(item.solved));
         });
-    });
+    };
+    line("Languages", stats.languages);
+    [["advanced", "Advanced"], ["intermediate", "Intermediate"], ["fundamental", "Fundamental"]]
+        .forEach(([level, label]) => line(label, stats.skills[level] || []));
 
-    add(box, "p", "lc-updated lc-muted", "Updated " + stats.updated);
+    const foot = add(box, "p", "lc-caption");
+    const link = add(foot, "a", "text-link", "Full profile");
+    link.href = PROFILE;
+    foot.append((stats.ranking ? ` \u00b7 rank ${number(stats.ranking)}` : "") + ` \u00b7 updated ${stats.updated}`);
+
+    scroller.scrollLeft = scroller.scrollWidth;    // newest weeks visible on narrow screens
 })();
