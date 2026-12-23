@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         name.classList.add("ready");
+        document.querySelectorAll(".i-am, .into-code").forEach(element => element.classList.add("drawn"));
         return;
     }
 
@@ -94,6 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
         await wait(400);
         line.remove();
         name.classList.remove("pending");    // name appears in its page font
+        document.querySelectorAll(".i-am, .into-code").forEach(element => element.classList.add("drawn"));
     }
 
     // While the intro is up, wait for it to finish before typing
@@ -102,4 +104,59 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
         setTimeout(play, 250);
     }
+})();
+
+// Shuffling description (Home)
+// "I am a ..." changes every few seconds: the letters scramble, then settle left to right.
+(function () {
+    const role = document.getElementById("role");
+    if (!role || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    // Edit these to change what it cycles through (each follows "I am a")
+    const ROLES = [
+        "software engineering student",
+        "physics engine builder",
+        "game developer",
+        "web developer",
+        "problem solver"
+    ];
+    const LETTERS = "abcdefghijklmnopqrstuvwxyz";
+    let index = 0;
+
+    // Hold still while the name is being typed, or while an easter egg is playing
+    const busy = () => document.hidden
+        || document.getElementById("typed-name").classList.contains("pending")
+        || document.documentElement.classList.contains("intro-playing")
+        || document.querySelector(".secret-stage, .smash")
+        || role.querySelector("*");
+
+    function shuffle(word) {
+        let settled = 0;
+        const timer = setInterval(() => {
+            if (busy()) {
+                return;
+            }
+            settled += 0.75;
+            role.textContent = [...word].map((letter, i) =>
+                i < settled || letter === " " ? letter : LETTERS[Math.floor(Math.random() * LETTERS.length)]
+            ).join("");
+            if (settled >= word.length) {
+                clearInterval(timer);
+                setTimeout(next, 2800);
+            }
+        }, 30);
+    }
+
+    function next() {
+        if (busy()) {
+            setTimeout(next, 1000);
+            return;
+        }
+        index = (index + 1) % ROLES.length;
+        shuffle(ROLES[index]);
+    }
+
+    setTimeout(next, 3500);
 })();

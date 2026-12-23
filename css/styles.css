@@ -221,7 +221,7 @@ h1, h2, h3, h4, h5, h6 {
     --od-number: #d19a66;
     --od-variable: #e06c75;
     --od-punct: #abb2bf;
-    --od-comment: #7f848e;
+    --od-comment: #7fb56a;
     --od-panel: #282c34;           /* editor background, used for media frames */
     --od-guide: rgba(171, 178, 191, 0.18);  /* indent guide lines */
 
@@ -494,7 +494,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .tags li {
     padding: 0.15rem 0.6rem;
-    border: 1px solid var(--od-comment);
+    border: 1px solid #7f848e;
     border-radius: 6px;
     font-family: var(--font-code);
     font-size: 0.8rem;
@@ -727,6 +727,56 @@ html.intro-playing body {
     margin-top: 1.5rem;
 }
 
+/* The name, with the "I am..." line beside it (below it on narrow screens) */
+.greet-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+    /* shared by the name and the line beside it; small enough for both to fit on one row */
+    --greet-size: clamp(1.8rem, 6vw, 2.4rem);
+}
+
+@media (max-width: 600px) {
+    .i-am {
+        min-height: 2.4em;          /* the longest one takes two lines on a phone */
+    }
+}
+
+/* Set like the name, so the two read as one line */
+.i-am {
+    margin: 0;
+    font-family: 'Instrument Serif', Georgia, serif;
+    min-width: min(12.8em, 100%);   /* room for the longest word, so it never changes lines */
+    font-size: var(--greet-size);
+    line-height: 1.2;
+    color: var(--od-punct);
+    transition: opacity 0.4s ease 0.2s;
+}
+
+.i-am .bullet {
+    margin-right: 0.25em;
+}
+
+/* The step from plain text into code: a rule that draws itself once the name is in */
+.into-code {
+    height: 1px;
+    margin: 2.25rem 0 0;
+    border: 0;
+    background: linear-gradient(90deg, rgba(171, 178, 191, 0.5), var(--od-guide) 60%, transparent);
+    transform-origin: left;
+    transition: transform 0.9s ease 0.3s;
+}
+
+.js .into-code:not(.drawn) {
+    transform: scaleX(0);           /* script.js adds .drawn when the name appears */
+}
+
+/* Hidden from the first paint; script.js adds .drawn when the name appears */
+.js .i-am:not(.drawn) {
+    opacity: 0;
+}
+
 /* The heading and the typed code share one grid cell, so nothing jumps when they swap */
 .greet-output {
     display: grid;
@@ -742,7 +792,7 @@ html.intro-playing body {
     text-align: left;
     font-family: 'Instrument Serif', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-size: var(--greet-size);
     transition: opacity 0.4s ease;
 }
 
@@ -1048,4 +1098,77 @@ h2.project-title {
         height: 44px;
         margin-right: 0;
     }
+}
+
+/* Whole comment lines are green, as in an IDE, not just the slashes */
+.comment-head,
+.code.project-tagline {
+    color: var(--od-comment);
+}
+
+/* The "secret" word (engines/secret.js). Looks like plain text until the script enables it. */
+.secret {
+    display: inline-block;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+}
+
+.secret.ready {
+    color: #FFD369;
+    text-decoration: underline dotted;
+    cursor: pointer;
+}
+
+/* Charging: fills from the left and shakes harder and harder */
+.secret.charging {
+    color: #1b1f27;
+    text-decoration: none;
+    background: linear-gradient(#FFD369, #FFD369) no-repeat left / 0% 100%, #EEEEEE;
+    animation: charge-fill 1.8s linear forwards, charge-shake 1.8s linear;
+}
+
+@keyframes charge-fill {
+    to {
+        background-size: 100% 100%;
+    }
+}
+
+@keyframes charge-shake {
+    0%, 20%, 40%, 60% { transform: translate(0, 0); }
+    10%, 50% { transform: translate(-1px, 0); }
+    30% { transform: translate(1px, 0); }
+    65%, 75%, 85%, 95% { transform: translate(-3px, 1px) scale(1.08); }
+    70%, 80%, 90% { transform: translate(3px, -1px) scale(1.12); }
+}
+
+/* The arena is an open space inside the story; the canvas lies over the whole block */
+/* Covers the window while the little guy runs around the page */
+.secret-stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9;             /* under the navbar */
+    pointer-events: none;
+}
+
+/* The physics demo (engines/physics_demo.js) is drawn on one canvas over the page */
+.smash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+}
+
+/* The ambient light (engines/ambient.js): over the page, under the navbar, never in the way */
+.ambient {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    mix-blend-mode: screen;
 }
