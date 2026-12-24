@@ -463,6 +463,18 @@ h1, h2, h3, h4, h5, h6 {
     background: repeating-linear-gradient(135deg, #282c34 0 14px, #2c313a 14px 28px);
 }
 
+.project-points {
+    margin: 0.75rem 0 1rem;
+    padding-left: 1.1rem;
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #EEEEEE;
+}
+
+.project-points li { margin-bottom: 0.4rem; }
+.project-points li::marker { color: var(--od-operator); }
+
 .project-title {
     margin: 0 0 0.25rem;
     font-size: 1.6rem;
@@ -1090,3 +1102,66 @@ h2.project-title {
     pointer-events: none;
     mix-blend-mode: screen;
 }
+
+/* The longer write-up under each project */
+.portfolio {
+    max-width: 52rem;
+    margin: 0 0 1rem 2ch;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--od-guide);
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #EEEEEE;
+}
+
+.portfolio summary {
+    width: max-content;
+    color: var(--od-function);
+    cursor: pointer;
+}
+
+.portfolio h3 {
+    margin: 1.25rem 0 0;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+}
+
+.portfolio b { color: #FFD369; }
+
+/* One picture per view; engines/carousel.js adds the arrows when there are several */
+.showcase {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.showcase figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.showcase img { display: block; width: 100%; height: 22rem; object-fit: contain; }
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.carousel-controls button {
+    padding: 0.2rem 0.9rem;
+    border: 1px solid var(--od-guide);
+    background: var(--od-panel);
+    font-family: var(--font-code);
+    color: var(--od-punct);
+    cursor: pointer;
+}
+
+.carousel-controls button:hover { border-color: var(--od-function); }
+
+.showcase img[src$="platformer_sprites.png"] { height: auto; image-rendering: pixelated; background: var(--od-panel); }
+.showcase figcaption { margin-top: 0.4rem; text-align: center; font-size: 0.8rem; color: var(--od-comment); }
+
+/* Pictures that shouldn't be cropped to the frame */
+.media.fit img { object-fit: contain; }
