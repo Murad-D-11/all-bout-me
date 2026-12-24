@@ -55,50 +55,369 @@
                 <div class="project-body">
                     <h2 class="project-title">Physics Engine</h2>
                     <p class="code project-tagline"><span class="tok-comment">//</span> 3D rigid bodies, from scratch.</p>
-                    <p class="project-text">A C++ physics engine that uses no physics libraries, with an interactive lab for running experiments and watching them live.</p>
-                    <ul class="tags"><li>C++17</li><li>OpenGL</li><li>Dear ImGui</li><li>CMake</li></ul>
+                    <ul class="project-points">
+                        <li>Built a 3D rigid-body engine in C++17 with no physics libraries: semi-implicit Euler, a spatial-hash broad phase, SAT contact manifolds and a warm-started sequential-impulse solver.</li>
+                        <li>Solved 500 interacting bodies in about 3.1 ms per step, inside the 16.6 ms budget for 60 Hz, by pruning collision pairs with spatial hashing.</li>
+                        <li>Verified the solver against closed-form physics with 300+ deterministic assertions, matching pendulum period within 0.2%.</li>
+                        <li>Made experiments watchable live in an OpenGL and Dear ImGui lab with parameter sliders and telemetry.</li>
+                    </ul>
+                    <ul class="tags"><li>C++17</li><li>OpenGL</li><li>GLM</li><li>Dear ImGui</li><li>CMake</li></ul>
                     <p class="project-links">
                         <a href="https://github.com/Murad-D-11/Physics">source <span class="tok-op">-&gt;</span></a>
                     </p>
                 </div>
             </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>A 3D rigid-body physics engine written from scratch in C++ with no physics libraries. The solver, collision detection, constraints and continuous collision detection are all hand-implemented, with correctness put ahead of shortcuts: artificial damping and snapping were removed in favour of implementations that are actually correct. Around the solver sit an OpenGL and Dear ImGui laboratory, a renderer-independent machine-learning data layer and three headless validation harnesses.</p>
+                <div class="showcase">
+                    <figure><img src="https://raw.githubusercontent.com/Murad-D-11/Physics/main/docs/img/path_prediction.gif" alt="Ballistics: the simulated path (solid) against the predicted one (dotted), before and after adding drag." loading="lazy"><figcaption>Ballistics: the simulated path (solid) against the predicted one (dotted), before and after adding drag.</figcaption></figure>
+                    <figure><img src="https://raw.githubusercontent.com/Murad-D-11/Physics/main/docs/img/material_change.gif" alt="The same incline with a different material preset: steel slides, rubber grips." loading="lazy"><figcaption>The same incline with a different material preset: steel slides, rubber grips.</figcaption></figure>
+                    <figure><img src="https://raw.githubusercontent.com/Murad-D-11/Physics/main/docs/img/recording_csv.gif" alt="The double pendulum running in the program while its motion is recorded." loading="lazy"><figcaption>The double pendulum running in the program while its motion is recorded.</figcaption></figure>
+                    <figure><img src="https://raw.githubusercontent.com/Murad-D-11/Physics/main/docs/img/double_pendulum_graph.png" alt="The two bobs of a double pendulum, plotted from the exported CSV." loading="lazy"><figcaption>The two bobs of a double pendulum, plotted from the exported CSV.</figcaption></figure>
+                </div>
+                <h3>Engine and architecture</h3>
+                <ul class="project-points">
+                    <li>Implemented semi-implicit Euler integration, a spatial-hash AABB broad phase, a SAT narrow phase for oriented boxes with multi-point contact manifolds, and a warm-started sequential-impulse solve with split-impulse position correction.</li>
+                    <li>Modelled full rotational dynamics with quaternion orientation and per-body inertia tensors, plus springs, hinges with limits and motors, ropes and pulleys.</li>
+                    <li>Enforced one inward dependency direction, so the same solver compiles into the interactive app and four headless targets unchanged.</li>
+                </ul>
+                <h3>Performance (dt = 1/60 s, -O2)</h3>
+                <ul class="project-points">
+                    <li>Kept per-body step cost nearly flat, <b>1.33&times; across a 50&times; growth in body count</b>; 500 interacting bodies solve in <b>about 3.1 ms per step</b>.</li>
+                    <li>Added conservative-advancement collision detection with <b>no tunnelling verified up to 200 m/s</b>, for under 0.5% of a step in a 500-body scene.</li>
+                    <li>Ran a 150-body domino cascade for 2,400 steps with 800 peak contacts in about 2 s of wall time.</li>
+                </ul>
+                <h3>Correctness and validation</h3>
+                <ul class="project-points">
+                    <li>Wrote a deterministic suite of <b>300+ assertions across 18 categories</b> against closed-form physics: pendulum period within 0.2%, angular momentum conserved to about 1e-6.</li>
+                    <li>Held stacks stable to a 1000:1 mass ratio, with correct slide and hold behaviour on slopes.</li>
+                    <li>Documented the real limits: the integrator dissipates gyroscopic coupling, and a cantilever scene was removed because the solver has no bending stiffness.</li>
+                </ul>
+                <h3>Tooling and machine learning</h3>
+                <ul class="project-points">
+                    <li>Built a Dear ImGui lab of about 17 tunable scenes with live sliders, telemetry and five inspector overlays.</li>
+                    <li>Engineered a gym-style environment, a seeded CSV dataset generator and a swappable trajectory predictor with an ONNX slot.</li>
+                </ul>
+            </details>
             <p class="code code-line" aria-hidden="true">}</p>
         </section>
 
         <section class="fn-block indent-1" style="--i: 4">
-            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">solstice</span>() {</p>
-            <div class="project solo">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">trade_pass</span>() {</p>
+            <div class="project">
+                <figure class="media">
+                    <figcaption class="media-bar">// tradepass.jpg</figcaption>
+                    <img src="images/shots/tradepass-dashboard.jpg" alt="The TradePass dashboard" loading="lazy">
+                </figure>
                 <div class="project-body">
-                    <h2 class="project-title">Solstice</h2>
-                    <p class="code project-tagline"><span class="tok-comment">//</span> Top 10 of 60+ teams, Velocity Blockchain Innovation Challenge.</p>
-                    <p class="project-text">Pays migrant domestic workers' pre-departure bills directly, repaid from the money they send home. Built by a team of four on Stellar testnet.</p>
-                    <ul class="tags"><li>Soroban</li><li>Stellar</li><li>Next.js</li><li>TypeScript</li></ul>
+                    <h2 class="project-title">TradePass</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> Top 5 of 42 teams, AF Hacks: Growing Canada.</p>
+                    <ul class="project-points">
+                        <li>Built the employer-verification side of a web app that helps internationally trained tradespeople get certified in Ontario, in a team of two.</li>
+                        <li>Removed language and time-zone barriers with ElevenLabs voice agents that take former employers through confirming work history on recorded video, in their own language.</li>
+                        <li>Produced a tamper-evident evidence package (video, bilingual transcript, SHA-256 fingerprint, audit trail and PDF forms), with a simulated mode so the demo needed no live API.</li>
+                    </ul>
+                    <ul class="tags"><li>Next.js 14</li><li>TypeScript</li><li>Tailwind CSS</li><li>ElevenLabs</li></ul>
                     <p class="project-links">
-                        <a href="https://github.com/Murad-D-11/team-6-blockchain-innovation-challenge-project">source <span class="tok-op">-&gt;</span></a>
-                        <a href="https://team-6-blockchain-innovation-challe.vercel.app">demo <span class="tok-op">-&gt;</span></a>
+                        <a href="https://vimeo.com/1230687991">demo video <span class="tok-op">-&gt;</span></a>
+                        <a href="https://devpost.com/software/tradepass-3nr1es">Devpost <span class="tok-op">-&gt;</span></a>
+                        <a href="https://github.com/Murad-D-11/af-hacks">source <span class="tok-op">-&gt;</span></a>
                     </p>
                 </div>
             </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>A web app that turns the internationally trained tradespeople already on a contractor's crew into licensed journeypersons. Ontario's equivalency assessment often stalls because former employers are overseas, in other time zones and languages, and reference calls go unanswered. TradePass lets those employers confirm the facts on recorded video, in their own language and on their own schedule, then packages the result into an evidence file. Skilled Trades Ontario still makes every decision.</p>
+                <div class="showcase">
+                    <figure><img src="images/shots/tradepass-dashboard.jpg" alt="The contractor's dashboard, with demo workers." loading="lazy"><figcaption>The contractor's dashboard, with demo workers.</figcaption></figure>
+                    <figure><img src="images/shots/tradepass-worker.jpg" alt="One worker's verified hours and skill-set coverage." loading="lazy"><figcaption>One worker's verified hours and skill-set coverage.</figcaption></figure>
+                </div>
+                <h3>My part</h3>
+                <ul class="project-points">
+                    <li>Built the employer-verification side, in a two-person team with Abdullah Bakuvi, who built the app foundation and worker side.</li>
+                </ul>
+                <h3>How it works</h3>
+                <ul class="project-points">
+                    <li>The worker speaks their history in Turkish to a voice assistant; it is recorded in English and labelled as a claim.</li>
+                    <li>The contractor sends a one-time link; the former employer fills in dates, hours, role and duties without seeing what the worker claimed.</li>
+                    <li>A voice agent reads back only the employer's own answers on camera and has each one confirmed.</li>
+                </ul>
+                <h3>Evidence and trust</h3>
+                <ul class="project-points">
+                    <li>Bundled the video, a Turkish and English transcript, an audit trail with a <b>SHA-256 video fingerprint</b>, discrepancies, verified hours, skill-set coverage and a draft employer letter.</li>
+                    <li>Kept the AI from ever supplying facts about the worker; evidence is described as tamper-evident, never fraud-proof.</li>
+                </ul>
+                <h3>Engineering</h3>
+                <ul class="project-points">
+                    <li>Built with Next.js 14, TypeScript and Tailwind CSS, two ElevenLabs agents, the browser's MediaRecorder and server-side PDFs.</li>
+                    <li>Added a simulated voice mode so the demo never depends on live credits or a network connection to ElevenLabs.</li>
+                </ul>
+            </details>
             <p class="code code-line" aria-hidden="true">}</p>
         </section>
 
         <section class="fn-block indent-1" style="--i: 5">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">solstice</span>() {</p>
+            <div class="project">
+                <figure class="media">
+                    <figcaption class="media-bar">// solstice.jpg</figcaption>
+                    <img src="images/shots/solstice-home.jpg" alt="The Solstice home page" loading="lazy">
+                </figure>
+                <div class="project-body">
+                    <h2 class="project-title">Solstice</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> Top 10 of 60+ teams, Velocity Blockchain Innovation Challenge.</p>
+                    <ul class="project-points">
+                        <li>Built, in a team of four, an app that pays migrant domestic workers' pre-departure bills directly and is repaid from the money they send home.</li>
+                        <li>Enforced the money rules in a Soroban smart contract that splits each transfer, caps the funder's share at 15% and never takes more than is owed.</li>
+                        <li>Backed the Stellar testnet demo with 93 contract tests and 160 app tests.</li>
+                    </ul>
+                    <ul class="tags"><li>Soroban</li><li>Stellar</li><li>Next.js</li><li>TypeScript</li></ul>
+                    <p class="project-links">
+                        <a href="https://www.youtube.com/watch?v=PSx9IAvks-I">demo video <span class="tok-op">-&gt;</span></a>
+                        <a href="https://team-6-blockchain-innovation-challe.vercel.app">live demo <span class="tok-op">-&gt;</span></a>
+                        <a href="https://devpost.com/software/solstice-zilq3c">Devpost <span class="tok-op">-&gt;</span></a>
+                        <a href="https://github.com/Murad-D-11/team-6-blockchain-innovation-challenge-project">source <span class="tok-op">-&gt;</span></a>
+                    </p>
+                </div>
+            </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>Solstice pays a migrant domestic worker's pre-departure bills straight to the clinic and training centre, so she never needs a high-interest lender. A remittance partner funds the bills, and she repays a capped share of each transfer she sends home. The money rules are locked in a Soroban smart contract on Stellar testnet. All people in the demo are fictional.</p>
+                <div class="showcase">
+                    <figure><img src="images/shots/solstice-home.jpg" alt="The live demo's home page: one worker's bills, and how a transfer home splits." loading="lazy"><figcaption>The live demo's home page: one worker's bills, and how a transfer home splits.</figcaption></figure>
+                    <figure><img src="images/shots/solstice-bills.jpg" alt="The worker's view: checking bills and setting the repayment share." loading="lazy"><figcaption>The worker's view: checking bills and setting the repayment share.</figcaption></figure>
+                </div>
+                <h3>How it works</h3>
+                <ul class="project-points">
+                    <li>The app checks each bill against the funder's policy and refuses a placement fee the worker should not be charged.</li>
+                    <li>Providers confirm their own bill on-chain, and the funder pays them directly.</li>
+                    <li>Each transfer home splits in one transaction: 400 at a 15% share sends 60 to the funder and 340 to family.</li>
+                </ul>
+                <h3>Rules the contract enforces</h3>
+                <ul class="project-points">
+                    <li>Only the worker can send money; the funder can never pull it.</li>
+                    <li>The repayment share is <b>at most 15%</b>, the loan fee at most 8%, and the funder never receives more than is owed.</li>
+                    <li>Money goes only to a registered provider, after it confirms the exact amount, and each bill is paid once.</li>
+                </ul>
+                <h3>Architecture and testing</h3>
+                <ul class="project-points">
+                    <li>A Rust contract with generated TypeScript bindings, and a Next.js app with a single file that talks to Stellar.</li>
+                    <li>An in-browser mock runs the whole demo without a wallet.</li>
+                    <li>Backed by <b>93 contract tests and 160 app tests</b>.</li>
+                </ul>
+                <h3>Limits, stated openly</h3>
+                <ul class="project-points">
+                    <li>The funder's policy is checked by the app, not the contract.</li>
+                    <li>No remittance company or employer has signed up; production needs a licensed lending partner.</li>
+                </ul>
+            </details>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <section class="fn-block indent-1" style="--i: 6">
             <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">robo_trials</span>() {</p>
-            <div class="project solo">
+            <div class="project">
+                <figure class="media fit">
+                    <figcaption class="media-bar">// robo_trials.png</figcaption>
+                    <img src="images/shots/robo-level3.png" alt="A level of Robo Trials" loading="lazy">
+                </figure>
                 <div class="project-body">
                     <h2 class="project-title">Robo Trials: 8-Bit Chambers</h2>
                     <p class="code project-tagline"><span class="tok-comment">//</span> A five-level 2D platformer.</p>
-                    <p class="project-text">Trampolines, jump orbs, ladders and spikes, with levels loaded from CSV tile maps.</p>
+                    <ul class="project-points">
+                        <li>Built a five-level platformer in Python and Pygame with trampolines, jump orbs, ladders and rotating spike hazards.</li>
+                        <li>Kept movement consistent across frame rates with delta-time physics and axis-separated collision resolution.</li>
+                        <li>Made levels editable without touching code by loading them from CSV tile maps, with sprites I drew cut from a JSON-indexed sprite sheet.</li>
+                    </ul>
                     <ul class="tags"><li>Python</li><li>Pygame</li></ul>
                     <p class="project-links">
                         <a href="https://github.com/Murad-D-11/platformer">source <span class="tok-op">-&gt;</span></a>
                     </p>
                 </div>
             </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>A five-level 2D platformer in Python and Pygame, with a main menu, level select, volume and credits screens. I drew the sprites; friends made the music.</p>
+                <div class="showcase">
+                    <figure><img src="images/shots/robo-menu.png" alt="The main menu." loading="lazy"><figcaption>The main menu.</figcaption></figure>
+                    <figure><img src="images/shots/robo-level1.png" alt="Level 1." loading="lazy"><figcaption>Level 1.</figcaption></figure>
+                    <figure><img src="images/shots/robo-level3.png" alt="Level 3: trampolines and spikes in every direction." loading="lazy"><figcaption>Level 3: trampolines and spikes in every direction.</figcaption></figure>
+                    <figure><img src="images/shots/robo-level5.png" alt="Level 5: jump orbs and ladders." loading="lazy"><figcaption>Level 5: jump orbs and ladders.</figcaption></figure>
+                    <figure><img src="images/platformer_sprites.png" alt="The sprite sheet: the character and tiles." loading="lazy"><figcaption>The sprite sheet: the character and tiles.</figcaption></figure>
+                </div>
+                <h3>Movement and physics</h3>
+                <ul class="project-points">
+                    <li>Wrote acceleration, friction, gravity and terminal velocity, scaled by delta time so speed does not depend on frame rate.</li>
+                    <li>Resolved collisions one axis at a time, with a one-pixel probe below the player to detect the ground.</li>
+                </ul>
+                <h3>Level design</h3>
+                <ul class="project-points">
+                    <li>Added trampolines, jump orbs that grant one mid-air jump, ladders, and spikes that rotate to any of four directions.</li>
+                    <li>Loaded <b>five levels</b> from CSV tile maps, rendering each map once and reusing it every frame.</li>
+                </ul>
+                <h3>Assets and audio</h3>
+                <ul class="project-points">
+                    <li>Cut sprites from a single sheet indexed by a JSON file.</li>
+                    <li>Shuffled the music playlist and added six sound effects.</li>
+                </ul>
+            </details>
             <p class="code code-line" aria-hidden="true">}</p>
         </section>
 
-        <p class="code code-line" aria-hidden="true" style="--i: 6">};</p>
+        <section class="fn-block indent-1" style="--i: 7">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">ametrine_mod</span>() {</p>
+            <div class="project solo">
+                <div class="project-body">
+                    <h2 class="project-title">Ametrine Mod</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> A Minecraft 1.21 mod for Fabric.</p>
+                    <ul class="project-points">
+                        <li>Added a new gem to Minecraft in Java: 4 blocks (including two ores that drop experience), 3 items and their own creative tab.</li>
+                        <li>Built a chisel that reshapes 19 vanilla blocks into their decorative forms, wearing down with each use.</li>
+                    </ul>
+                    <ul class="tags"><li>Java 21</li><li>Fabric</li><li>Gradle</li></ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Murad-D-11/Ametrine-Mod-1.21.X">source <span class="tok-op">-&gt;</span></a>
+                    </p>
+                </div>
+            </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>A Fabric mod for Minecraft 1.21 that adds ametrine to the game, written in Java 21 and built with Gradle.</p>
+                <h3>Content</h3>
+                <ul class="project-points">
+                    <li>Registered <b>4 blocks</b>: ametrine, raw ametrine, and stone and deepslate ores that drop experience.</li>
+                    <li>Registered <b>3 items</b>: raw ametrine, ametrine and a chisel, gathered in the mod's own creative tab.</li>
+                </ul>
+                <h3>The chisel</h3>
+                <ul class="project-points">
+                    <li>Mapped <b>19 vanilla blocks</b> to decorative forms, such as stone to stone bricks.</li>
+                    <li>Gave it 132 durability; each use costs one point and plays a grindstone sound.</li>
+                </ul>
+                <h3>Data</h3>
+                <ul class="project-points">
+                    <li>Added recipes, including smelting and blasting raw ametrine, and loot tables for the four blocks.</li>
+                </ul>
+            </details>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <section class="fn-block indent-1" style="--i: 8">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">jerple_bot</span>() {</p>
+            <div class="project solo">
+                <div class="project-body">
+                    <h2 class="project-title">JerpleBot</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> A Discord bot for a high school server.</p>
+                    <ul class="project-points">
+                        <li>Built a Discord bot with 5 slash commands that counts members' joins and leaves and announces departures.</li>
+                        <li>Recovered past history with a resumable backfill that scans join messages, checkpoints every 1,000 and never counts one twice, stored in SQLite.</li>
+                    </ul>
+                    <ul class="tags"><li>Python</li><li>discord.py</li><li>SQLite</li></ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Murad-D-11/jerplebot">source <span class="tok-op">-&gt;</span></a>
+                    </p>
+                </div>
+            </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>A Discord bot for a high school server that keeps count of who joins and leaves, and announces departures.</p>
+                <h3>Commands</h3>
+                <ul class="project-points">
+                    <li>Added <b>5 slash commands</b>: look up a member's counts, choose the announcement channel, backfill history, check latency and say hello.</li>
+                    <li>Restricted channel setup and backfill to people who can manage the server.</li>
+                </ul>
+                <h3>Reliability</h3>
+                <ul class="project-points">
+                    <li>Rebuilt past history from join messages, checkpointing every 1,000 so a backfill resumes where it stopped.</li>
+                    <li>Tracked seen messages and live joins so nothing is counted twice, and migrated data from an earlier table layout.</li>
+                    <li>Fell back to a channel message when a long task outlived Discord's 15-minute reply window.</li>
+                </ul>
+            </details>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <section class="fn-block indent-1" style="--i: 9">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">website</span>() {</p>
+            <div class="project solo">
+                <div class="project-body">
+                    <h2 class="project-title">This Website</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> The page you are reading.</p>
+                    <ul class="project-points">
+                        <li>Built a static portfolio in HTML, CSS and JavaScript on GitHub Pages, with LeetCode statistics refreshed by a scheduled GitHub Actions job.</li>
+                        <li>Hid two interactive demos in the home page story: a canvas platformer and a 3D rigid-body simulation written in JavaScript.</li>
+                    </ul>
+                    <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Actions</li></ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Murad-D-11/all-bout-me">source <span class="tok-op">-&gt;</span></a>
+                    </p>
+                </div>
+            </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>This portfolio: a static site in plain HTML, CSS and JavaScript on GitHub Pages, styled like a code editor, with no framework or build step.</p>
+                <div class="showcase">
+                    <figure><img src="images/shots/website-home.jpg" alt="The home page." loading="lazy"><figcaption>The home page.</figcaption></figure>
+                    <figure><img src="images/shots/website-achievements.jpg" alt="The achievements page." loading="lazy"><figcaption>The achievements page.</figcaption></figure>
+                </div>
+                <h3>Interactive pieces</h3>
+                <ul class="project-points">
+                    <li>A canvas platformer that uses the whole home page as its level, with my own game's character.</li>
+                    <li>A rigid-body demo in JavaScript, with box collision detection and sequential impulses, that knocks the page down.</li>
+                    <li>A typed intro animation and a WebGL ambient light.</li>
+                </ul>
+                <h3>Live data</h3>
+                <ul class="project-points">
+                    <li>LeetCode statistics are saved to a data file by a scheduled GitHub Actions job and drawn on the achievements page.</li>
+                </ul>
+                <h3>Care for readers</h3>
+                <ul class="project-points">
+                    <li>The intro, name typing and ambient animations hold still for readers who prefer reduced motion.</li>
+                </ul>
+            </details>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <section class="fn-block indent-1" style="--i: 10">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Project</span> <span class="tok-fn">pong</span>() {</p>
+            <div class="project">
+                <figure class="media fit">
+                    <figcaption class="media-bar">// pong.png</figcaption>
+                    <img src="images/shots/pong-game.png" alt="A game of Pong in progress" loading="lazy">
+                </figure>
+                <div class="project-body">
+                    <h2 class="project-title">Pong</h2>
+                    <p class="code project-tagline"><span class="tok-comment">//</span> A high school culminating project.</p>
+                    <ul class="project-points">
+                        <li>Recreated two-player Pong with Python's Turtle module, split into 5 modules for the arena, ball, paddles, controls and scoreboard.</li>
+                        <li>Raised the difficulty during a rally by speeding the ball up on every paddle hit, up to a cap, in a first-to-7 match.</li>
+                    </ul>
+                    <ul class="tags"><li>Python</li><li>Turtle</li></ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Murad-D-11/pong_v1.0.0">source <span class="tok-op">-&gt;</span></a>
+                    </p>
+                </div>
+            </div>
+            <details class="portfolio">
+                <summary>portfolio</summary>
+                <p>A two-player recreation of Pong, written as a high school culminating project with Python's Turtle module.</p>
+                <div class="showcase">
+                    <figure><img src="images/shots/pong-title.png" alt="The title screen." loading="lazy"><figcaption>The title screen.</figcaption></figure>
+                    <figure><img src="images/shots/pong-game.png" alt="A rally in progress." loading="lazy"><figcaption>A rally in progress.</figcaption></figure>
+                </div>
+                <h3>Gameplay</h3>
+                <ul class="project-points">
+                    <li>Built title, instruction, pause, reset and winner screens around a first-to-7 match.</li>
+                    <li>Let both players move at once, and sped the ball up on every paddle hit to a cap of 25.</li>
+                </ul>
+                <h3>Structure</h3>
+                <ul class="project-points">
+                    <li>Split the game into 5 modules: arena, ball, paddles, controls and scoreboard.</li>
+                </ul>
+            </details>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <p class="code code-line" aria-hidden="true" style="--i: 11">};</p>
 
     </div>
 
@@ -112,6 +431,7 @@
     <!-- JS and JQuery -->
     <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
     <script src="engines/script.js"></script>
+    <script src="engines/carousel.js"></script>
 
 
     <script src="engines/ambient.js"></script>
