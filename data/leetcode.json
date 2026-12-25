@@ -1,7 +1,7 @@
 {
   "solved": {
-    "all": 94,
-    "easy": 36,
+    "all": 95,
+    "easy": 37,
     "medium": 56,
     "hard": 2
   },
@@ -11,13 +11,13 @@
     "medium": 2166,
     "hard": 1004
   },
-  "acceptance": 34.4,
-  "ranking": 1843496,
+  "acceptance": 34.5,
+  "ranking": 1829265,
   "contestRating": null,
   "languages": [
     {
       "name": "C++",
-      "solved": 93
+      "solved": 94
     },
     {
       "name": "MySQL",
@@ -72,7 +72,7 @@
     "fundamental": [
       {
         "name": "Array",
-        "solved": 48
+        "solved": 49
       },
       {
         "name": "String",
@@ -92,7 +92,7 @@
       }
     ]
   },
-  "activeDays": 73,
+  "activeDays": 74,
   "streak": 43,
   "calendar": {
     "1785283200": 5,
@@ -167,7 +167,8 @@
     "1797724800": 1,
     "1797811200": 7,
     "1797897600": 1,
-    "1797984000": 4
+    "1797984000": 4,
+    "1798070400": 2
   },
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
 }
