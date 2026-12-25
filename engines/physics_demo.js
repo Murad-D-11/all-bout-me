@@ -1,4 +1,4 @@
-// "Boulder vs Castle" from my C++ engine (github.com/Murad-D-11/Physics), with this page as the
+// "Boulder vs Castle" from my C++ engine (github.com/Murad-D-11/physics), with this page as the
 // castle: what is on screen turns into 3D blocks and a boulder comes from the visitor's side and punches
 // through them.
 // Box-box separating axis test, clipped contact manifolds, sphere-box contacts and an impulse solver
