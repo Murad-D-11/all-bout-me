@@ -2,6 +2,16 @@
 // Any write-up with more than one picture shows them one at a time, with arrows and a count.
 // The pictures can also be swiped; without JavaScript the row simply scrolls sideways.
 (function () {
+    // Moving thumbnails hold on their first picture for readers who prefer less motion
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll("video[autoplay]").forEach(video => {
+            video.removeAttribute("autoplay");
+            video.pause();
+            video.load();
+            video.controls = true;
+        });
+    }
+
     document.querySelectorAll(".showcase").forEach(track => {
         const slides = track.children.length;
         if (slides < 2) {
