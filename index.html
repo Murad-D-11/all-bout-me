@@ -57,13 +57,14 @@
         <a class="navbar-item" href="projects.html"><span class="tok-op">&amp;</span>projects</a>
         <a class="navbar-item" href="achievements.html"><span class="tok-op">&amp;</span>achievements</a>
         <a class="navbar-item" href="blogs.html"><span class="tok-op">&amp;</span>blogs</a>
-        <a class="navbar-item" href="contact.html"><span class="tok-op">&amp;</span>contact</a>
+        <a class="navbar-item" href="index.html#contact"><span class="tok-op">&amp;</span>contact</a>
     </nav>
 
     <!-- Main Contents -->
     <div class="center-container contents code-page">
 
-        <header class="class-open" style="--i: 0">
+        <header class="class-open with-avatar" style="--i: 0">
+            <img class="avatar" src="images/murad-portrait.jpg" alt="Murad Dashdamirov" width="758" height="758">
             <div class="greet-line">
                 <div class="greet-output">
                     <h1 id="typed-name" class="typed-name" aria-label="Murad Dashdamirov">Murad <span class="nowrap">Dashdamirov</span></h1>
@@ -77,7 +78,7 @@
         <section class="fn-block" style="--i: 2">
             <p class="code code-line" aria-hidden="true"><span class="tok-kw">auto</span> <span class="tok-fn">about_me</span>() {</p>
             <div class="fn-body">
-                <p class="contents-text about">I'm a Software Engineering student at the University of Waterloo. I build physics engines, games and web apps.</p>
+                <p class="contents-text about"><span id="standing">I'm a Software Engineering student at the University of Waterloo.</span> I build physics engines, games, web apps, Minecraft mods and more!</p>
                 <h2 class="comment-head"><span class="tok-comment" aria-hidden="true">//</span> How it started</h2>
                 <div class="story">
                     <figure class="media">
@@ -87,11 +88,69 @@
                     <p class="contents-text">I loved using computers and working out the logic behind the browser games I played. At a programming and game design summer camp for kids, I got my first taste of designing games in Kodu, with some primitive programming. My parents noticed and gave me a book, <a class="text-link" href="https://www.labirint.ru/books/481230/">Programming for Kids</a>, which introduced me to Scratch. At my elementary school graduation, asked who I wanted to become when I grew up, I posed as a computer programmer.</p>
                 </div>
                 <h2 class="comment-head"><span class="tok-comment" aria-hidden="true">//</span> Teaching myself</h2>
-                <p class="contents-text">At 12, during the COVID-19 pandemic, I started taking Dr. Angela Yu's courses on Udemy. I learned HTML, CSS and JavaScript, then tools like Bootstrap, React, Next.js and MongoDB. Her Python course came next, with tkinter, turtle graphics and my first taste of object-oriented programming.</p>
+                <p class="contents-text">At 12, during the COVID-19 pandemic, I started taking Dr. Angela Yu's <a class="text-link" href="https://www.udemy.com/course/the-complete-web-development-bootcamp/">courses on Udemy</a>. I learned HTML, CSS and JavaScript, then tools like Bootstrap, React, Next.js and MongoDB. Her <a class="text-link" href="https://www.udemy.com/course/100-days-of-code/">Python course</a> came next, with tkinter, turtle graphics and my first taste of object-oriented programming.</p>
                 <h2 class="comment-head"><span class="tok-comment" aria-hidden="true">//</span> Making a game</h2>
                 <p class="contents-text">Java classes in high school took that object-oriented foundation further, with inheritance and polymorphism. Until then, I had mostly written small snippets to explore one language or another. When I had time for something bigger, I weighed my options and decided Python suited me best, so I built my first full platformer in Pygame. I drew the sprites, friends made the music in Ableton, levels came from CSV tile maps, and I added delta time and basic motion physics. The little guy from it still hides a <button type="button" id="secret" class="secret" disabled>secret</button>.</p>
                 <h2 class="comment-head"><span class="tok-comment" aria-hidden="true">//</span> Going deeper</h2>
                 <p class="contents-text">The next year, I learned C++ and OpenGL from scratch to build a 3D rigid-body <button type="button" id="physics-demo" class="secret" disabled>physics engine</button>, as realistic and demanding as I could make it. Engineering something efficient that could handle a heavy load pushed me to sharpen how I write efficient code, through algorithm and data structure problems on LeetCode. It also got me thinking about a test suite, to make the engine as precise as possible. It has flaws, but I'm proud of it, and C++ is now my main language.</p>
+                <h2 class="comment-head"><span class="tok-comment" aria-hidden="true">//</span> Outside of code</h2>
+                <p class="contents-text">Away from university and software, I love the outdoors. I'm a volunteer Youth Leader with my local Scout group, and I'm happiest on the water, as long as I'm in a boat rather than swimming: canoeing, kayaking and portaging. In regattas, I'm usually the power paddler. I'm also a purple belt in karate, with sparring experience both empty-handed and with weapons. I also enjoy reading, especially biographies of powerful or famous people, and adventure stories that are true or based on true ones. If I hadn't chosen software engineering, I'd be doing something in geopolitics, geography or history; I like keeping up with the world through creators on YouTube and other platforms.</p>
+            </div>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <section class="fn-block" style="--i: 3">
+            <p class="code code-line" aria-hidden="true"><span class="tok-kw">auto</span> <span class="tok-fn">tech_stack</span>() {</p>
+            <div class="fn-body">
+                <h2 class="comment-head"><span class="tok-comment" aria-hidden="true">//</span> Languages</h2>
+                <dl class="lc lc-topics contests stack">
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/c%2B%2B-00599C?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white" alt="C++" height="28"></dt>
+                    <dd>My main language: LeetCode, <a class="text-link" href="https://uwflow.com/course/cs138">CS 138</a> and the <a class="text-link" href="projects.html#physics_engine">Physics Engine</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/c-00599C?style=for-the-badge&amp;logo=c&amp;logoColor=white" alt="C" height="28"></dt>
+                    <dd><a class="text-link" href="https://uwflow.com/course/cs137">CS 137</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&amp;logo=python&amp;logoColor=ffdd54" alt="Python" height="28"></dt>
+                    <dd><a class="text-link" href="https://www.udemy.com/course/100-days-of-code/">Dr. Angela Yu's course</a>, then further through my platformer, <a class="text-link" href="projects.html#robo_trials">Robo Trials</a>; my main language for the Canadian Computing Competition</dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/java-ED8B00?style=for-the-badge&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMzg0IDUxMiI%2BPCEtLSEgRm9udCBBd2Vzb21lIEZyZWUgNi43LjIgYnkgQGZvbnRhd2Vzb21lIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20gTGljZW5zZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tL2xpY2Vuc2UvZnJlZSAoSWNvbnM6IENDIEJZIDQuMCwgRm9udHM6IFNJTCBPRkwgMS4xLCBDb2RlOiBNSVQgTGljZW5zZSkgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuIC0tPjxwYXRoIGQ9Ik0yNzcuNzQgMzEyLjljOS44LTYuNyAyMy40LTEyLjUgMjMuNC0xMi41cy0zOC43IDctNzcuMiAxMC4yYy00Ny4xIDMuOS05Ny43IDQuNy0xMjMuMSAxLjMtNjAuMS04IDMzLTMwLjEgMzMtMzAuMXMtMzYuMS0yLjQtODAuNiAxOWMtNTIuNSAyNS40IDEzMCAzNyAyMjQuNSAxMi4xem0tODUuNC0zMi4xYy0xOS00Mi43LTgzLjEtODAuMiAwLTE0NS44QzI5NiA1My4yIDI0Mi44NCAwIDI0Mi44NCAwYzIxLjUgODQuNS03NS42IDExMC4xLTExMC43IDE2Mi42LTIzLjkgMzUuOSAxMS43IDc0LjQgNjAuMiAxMTguMnptMTE0LjYtMTc2LjJjLjEgMC0xNzUuMiA0My44LTkxLjUgMTQwLjIgMjQuNyAyOC40LTYuNSA1NC02LjUgNTRzNjIuNy0zMi40IDMzLjktNzIuOWMtMjYuOS0zNy44LTQ3LjUtNTYuNiA2NC4xLTEyMS4zem0tNi4xIDI3MC41YTEyLjE5IDEyLjE5IDAgMCAxLTIgMi42YzEyOC4zLTMzLjcgODEuMS0xMTguOSAxOS44LTk3LjNhMTcuMzMgMTcuMzMgMCAwIDAtOC4yIDYuMyA3MC40NSA3MC40NSAwIDAgMSAxMS0zYzMxLTYuNSA3NS41IDQxLjUtMjAuNiA5MS40ek0zNDggNDM3LjRzMTQuNSAxMS45LTE1LjkgMjEuMmMtNTcuOSAxNy41LTI0MC44IDIyLjgtMjkxLjYuNy0xOC4zLTcuOSAxNi0xOSAyNi44LTIxLjMgMTEuMi0yLjQgMTcuNy0yIDE3LjctMi0yMC4zLTE0LjMtMTMxLjMgMjguMS01Ni40IDQwLjJDMjMyLjg0IDUwOS40IDQwMSA0NjEuMyAzNDggNDM3LjR6TTEyNC40NCAzOTZjLTc4LjcgMjIgNDcuOSA2Ny40IDE0OC4xIDI0LjVhMTg1Ljg5IDE4NS44OSAwIDAgMS0yOC4yLTEzLjhjLTQ0LjcgOC41LTY1LjQgOS4xLTEwNiA0LjUtMzMuNS0zLjgtMTMuOS0xNS4yLTEzLjktMTUuMnptMTc5LjggOTcuMmMtNzguNyAxNC44LTE3NS44IDEzLjEtMjMzLjMgMy42IDAtLjEgMTEuOCA5LjcgNzIuNCAxMy42IDkyLjIgNS45IDIzMy44LTMuMyAyMzcuMS00Ni45IDAgMC02LjQgMTYuNS03Ni4yIDI5Ljd6TTI2MC42NCAzNTNjLTU5LjIgMTEuNC05My41IDExLjEtMTM2LjggNi42LTMzLjUtMy41LTExLjYtMTkuNy0xMS42LTE5LjctODYuOCAyOC44IDQ4LjIgNjEuNCAxNjkuNSAyNS45YTYwLjM3IDYwLjM3IDAgMCAxLTIxLjEtMTIuOHoiLz48L3N2Zz4%3D&amp;logoColor=white" alt="Java" height="28"></dt>
+                    <dd>Taught at school; used since for Minecraft mods such as <a class="text-link" href="projects.html#ametrine_mod">Ametrine</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/javascript-323330?style=for-the-badge&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript" height="28"></dt>
+                    <dd><a class="text-link" href="https://www.udemy.com/course/the-complete-web-development-bootcamp/">Dr. Angela Yu's course</a> for web development, and <a class="text-link" href="projects.html#all_bout_me">this website</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/html5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML" height="28"></dt>
+                    <dd><a class="text-link" href="https://www.udemy.com/course/the-complete-web-development-bootcamp/">Dr. Angela Yu's course</a>, and the pages of <a class="text-link" href="projects.html#all_bout_me">this website</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/css-1572B6?style=for-the-badge&amp;logo=css&amp;logoColor=white" alt="CSS" height="28"></dt>
+                    <dd><a class="text-link" href="https://www.udemy.com/course/the-complete-web-development-bootcamp/">Dr. Angela Yu's course</a>, and the styling of <a class="text-link" href="projects.html#all_bout_me">this website</a></dd>
+                </dl>
+                <h2 class="comment-head"><span class="tok-comment" aria-hidden="true">//</span> Frameworks and tools</h2>
+                <dl class="lc lc-topics contests stack">
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/git-F05033?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git" height="28"></dt>
+                    <dd>Version control for my projects, with branches and pull requests on GitHub</dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/bootstrap-7952B3?style=for-the-badge&amp;logo=bootstrap&amp;logoColor=white" alt="Bootstrap" height="28"><img class="badge" src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js" height="28"></dt>
+                    <dd><a class="text-link" href="https://www.udemy.com/course/the-complete-web-development-bootcamp/">Dr. Angela Yu's course</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/flask-000000?style=for-the-badge&amp;logo=flask&amp;logoColor=white" alt="Flask" height="28"></dt>
+                    <dd>The basics, from <a class="text-link" href="https://uwflow.com/course/se101">SE 101</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/opengl-5586A4?style=for-the-badge&amp;logo=opengl&amp;logoColor=white" alt="OpenGL" height="28"><img class="badge" src="https://img.shields.io/badge/dear_imgui-20232a?style=for-the-badge&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiPjxwYXRoIGQ9Ik0zIDRoMTh2MTZIM3pNMyA5aDE4Ii8%2BPC9zdmc%2B&amp;logoColor=white" alt="Dear ImGui" height="28"><img class="badge" src="https://img.shields.io/badge/cmake-064F8C?style=for-the-badge&amp;logo=cmake&amp;logoColor=white" alt="CMake" height="28"></dt>
+                    <dd><a class="text-link" href="projects.html#physics_engine">Physics Engine</a></dd>
+                    <dt class="badges"><img class="badge" src="https://img.shields.io/badge/pygame-2f6b2f?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Pygame" height="28"></dt>
+                    <dd><a class="text-link" href="projects.html#robo_trials">Robo Trials</a></dd>
+                </dl>
+            </div>
+            <p class="code code-line" aria-hidden="true">}</p>
+        </section>
+
+        <section id="contact" class="fn-block" style="--i: 4">
+            <p class="code code-line" aria-hidden="true"><span class="tok-type">Links</span> <span class="tok-fn">contact</span>() {</p>
+            <div class="fn-body">
+                <div class="contact-card">
+                    <img class="avatar" src="images/murad-portrait.jpg" alt="Me in a light blue suit by the lake in Toronto" width="758" height="758" loading="lazy">
+                    <div class="contact-links">
+                        <p class="contents-text">Hey! If you would like to connect, contact me:</p>
+                        <p class="project-links">
+                            <a href="https://github.com/Murad-D-11">github <span class="tok-op">-&gt;</span></a>
+                            <a href="https://www.linkedin.com/in/murad-dashdamirov-90461934a">linkedin <span class="tok-op">-&gt;</span></a>
+                            <a href="mailto:dashdamirov.murad11@gmail.com">dashdamirov.murad11@gmail.com</a>
+                            <a href="mailto:mdashdam@uwaterloo.ca">mdashdam@uwaterloo.ca</a>
+                        </p>
+                    </div>
+                </div>
             </div>
             <p class="code code-line" aria-hidden="true">}</p>
         </section>
@@ -110,6 +169,7 @@
 
     <!-- JS and JQuery -->
     <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+    <script src="engines/year.js"></script>
     <script src="engines/intro.js"></script>
     <script src="engines/script.js"></script>
     <script src="engines/secret.js"></script>

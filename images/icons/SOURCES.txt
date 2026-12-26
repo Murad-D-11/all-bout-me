@@ -1,0 +1,4 @@
+Icons used by css/styles.css
+- devpost.svg: Simple Icons (CC0), https://simpleicons.org
+- all others: Bootstrap Icons 1.11.3 (MIT), https://icons.getbootstrap.com
+- java.svg: Font Awesome Free brands (CC BY 4.0), https://fontawesome.com; used in the Java badge on the home page

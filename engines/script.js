@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     items.forEach(link => {
         // Compare file names, so absolute hrefs (404.html) work too
-        if (link.pathname.split("/").pop() === currentPage) {
+        if (!link.hash && link.pathname.split("/").pop() === currentPage) {     // "contact" points into the home page
             link.classList.add("active");
             link.setAttribute("aria-current", "page");
         }
@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Edit these to change what it cycles through (each follows "I am a")
     const ROLES = [
-        "software engineering student",
+        window.study && window.study.graduated ? "software engineering graduate" : "software engineering student",
         "physics engine builder",
         "game developer",
         "web developer",
