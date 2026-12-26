@@ -1,8 +1,8 @@
 {
   "solved": {
-    "all": 95,
+    "all": 96,
     "easy": 37,
-    "medium": 56,
+    "medium": 57,
     "hard": 2
   },
   "total": {
@@ -11,16 +11,24 @@
     "medium": 2166,
     "hard": 1004
   },
-  "acceptance": 34.5,
-  "ranking": 1829265,
+  "acceptance": 34.9,
+  "ranking": 1815467,
   "contestRating": null,
   "languages": [
     {
       "name": "C++",
-      "solved": 94
+      "solved": 95
+    },
+    {
+      "name": "Java",
+      "solved": 1
     },
     {
       "name": "MySQL",
+      "solved": 1
+    },
+    {
+      "name": "Python3",
       "solved": 1
     }
   ],
@@ -28,7 +36,7 @@
     "advanced": [
       {
         "name": "Dynamic Programming",
-        "solved": 26
+        "solved": 27
       },
       {
         "name": "Backtracking",
@@ -72,7 +80,7 @@
     "fundamental": [
       {
         "name": "Array",
-        "solved": 49
+        "solved": 50
       },
       {
         "name": "String",
@@ -92,7 +100,7 @@
       }
     ]
   },
-  "activeDays": 74,
+  "activeDays": 75,
   "streak": 43,
   "calendar": {
     "1785283200": 5,
@@ -168,7 +176,8 @@
     "1797811200": 7,
     "1797897600": 1,
     "1797984000": 4,
-    "1798070400": 2
+    "1798070400": 2,
+    "1798156800": 6
   },
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }
