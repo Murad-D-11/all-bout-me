@@ -14,8 +14,10 @@
     // Edit these to change what the intro says
     const LINES = [
         { tag: "h1", cls: "introduction", text: "Hi, I'm Murad." },
-        { tag: "p", cls: "studies", text: "I study Software Engineering at the University of Waterloo." },
-        { tag: "p", cls: "builds", text: "I build physics engines, games and web apps." }
+        { tag: "p", cls: "studies", text: window.study && window.study.graduated
+            ? "I studied Software Engineering at the University of Waterloo."
+            : "I study Software Engineering at the University of Waterloo." },
+        { tag: "p", cls: "builds", text: "I build physics engines, games, web apps, Minecraft mods and more!" }
     ];
 
     const TAG_DELAY = 22;    // ms per character of markup
