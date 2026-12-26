@@ -41,26 +41,42 @@
     <!-- Main Contents -->
     <div class="center-container contents code-page">
 
-        <p class="code code-line class-open" aria-hidden="true" style="--i: 0"><span class="tok-kw">class</span> <span class="tok-type">Blogs</span> {</p>
-        <p class="code code-line" aria-hidden="true" style="--i: 1"><span class="tok-kw">public</span>:</p>
-        <h1 class="page-title indent-1" style="--i: 2">Blogs</h1>
+        <header class="class-open title-row" style="--i: 0">
+            <h1 class="display-title">Blogs</h1>
+            <p class="page-note"><span aria-hidden="true">&bull;</span> life, university, career, code and more! :)</p>
+        </header>
 
-        <div class="post-list indent-1" style="--i: 3">
-            <p class="contents-text">First post coming soon.</p>
+        <hr class="into-code" style="--i: 1">
 
-            <!-- To publish a post, copy this block, remove the comment marks and fill it in (newest first),
-                 then delete the "coming soon" line above.
+        <!-- blog.js fills this with a button for every tag the posts use -->
+        <div class="tag-filter" role="group" aria-label="Filter posts by tag" style="--i: 2"></div>
+
+        <div class="post-list" style="--i: 2">
+            <!-- To publish a post: copy posts/_template.html to a new name and write it,
+                 then copy this block, newest first, and point it at the new file. -->
             <article class="post">
-                <time class="post-date" datetime="YYYY-MM-DD">Month D, YYYY</time>
+                <time class="post-date" datetime="2026-12-26">December 26, 2026</time>
                 <div>
-                    <h2 class="project-title">Post title</h2>
-                    <p class="contents-text">One or two sentences on what the post is about.</p>
+                    <h2 class="project-title"><a href="posts/term-1a.html">My 1A term at Waterloo</a></h2>
+                    <p class="contents-text">My first university term: the cohort, hackathons, LeetCode, events, clubs and a G2 licence.</p>
+                    <p class="post-tags">#university #life</p>
                 </div>
             </article>
-            -->
         </div>
 
-        <p class="code code-line" aria-hidden="true" style="--i: 4">};</p>
+        <!-- A chalk scrawl; script.js supplies the font and the #chalk texture -->
+        <div class="chalk-note" style="--i: 3">
+            <svg class="goose-doodle" viewBox="0 0 80 64" aria-hidden="true">
+                <path d="M22 40 C16 30 17 20 21 13 C24 6 34 5 36 12 L46 15 L35 18 C30 19 27 24 29 30 C31 34 36 34 42 33 C55 31 64 36 75 30 C72 38 70 40 68 42 C62 54 44 55 33 51 C27 49 24 45 22 40"/>
+                <path d="M28 12 l1 1 M42 40 q10 7 20 0 M40 54 l-2 7 l-6 1 M52 54 l2 7 l6 0"/>
+            </svg>
+            <p>More blog posts are yet to come!</p>
+            <svg class="wink" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M19 3 C9 1 2 9 3 17 C4 27 14 31 22 28 C30 24 31 14 27 8 C24 4 20 3 15 4"/>
+                <path d="M9 12 l2 2 M19 12 q3 -2 5 1"/>
+                <path d="M8 19 C12 25 20 25 25 18 M17 23 C17 29 24 29 23 22"/>
+            </svg>
+        </div>
 
     </div>
 
@@ -73,6 +89,7 @@
 
     <!-- JS and JQuery -->
     <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+    <script src="engines/blog.js"></script>
     <script src="engines/script.js"></script>
 
 
