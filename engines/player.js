@@ -26,7 +26,13 @@
             return element;
         }
 
-        const toggle = () => media.paused ? media.play() : media.pause();
+        // Someone who paused a video means it: it stays paused when scrolled back to
+        let held = false;
+        const toggle = () => {
+            held = !media.paused;
+            if (media.paused) media.play();
+            else media.pause();
+        };
         const play = button("play", toggle);
 
         const seek = document.createElement("input");
@@ -84,19 +90,46 @@
             time.textContent = `${clock(media.currentTime)} / ${clock(media.duration)}`;
         }
         ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach(type => media.addEventListener(type, update));
-        media.addEventListener("play", () => {
-            play.textContent = "pause";
-            // one thing at a time
+        // One thing at a time, but only for what can be heard: silent video leaves the music alone
+        const soloIfHeard = () => {
+            if (media.paused || media.muted || media.hasAttribute("data-silent")) return;
             document.querySelectorAll("video:not([autoplay]), audio").forEach(other => {
-                if (other !== media) other.pause();
+                if (other !== media && !other.muted && !other.hasAttribute("data-silent")) other.pause();
             });
-        });
+        };
+        media.addEventListener("play", () => { play.textContent = "pause"; soloIfHeard(); });
+        media.addEventListener("volumechange", soloIfHeard);
         media.addEventListener("pause", () => { play.textContent = "play"; });
         if (video) media.addEventListener("click", toggle);
+
+        // Videos start by themselves once most of them is on screen, and stop when they leave it.
+        // Always muted: browsers allow nothing else, and nobody expects sound from scrolling.
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (video && !still && window.IntersectionObserver) {
+            media.muted = true;
+            media.loop = true;
+            new IntersectionObserver(([entry]) => {
+                if (document.fullscreenElement === media) return;
+                if (entry.intersectionRatio >= 0.6) {
+                    if (!held) media.play().catch(() => { /* the browser said no: the button still works */ });
+                } else if (!media.paused) {
+                    media.pause();
+                }
+            }, { threshold: [0, 0.6] }).observe(media);
+        }
 
         media.controls = false;
         media.preload = "metadata";
         media.after(bar);
         update();
     });
+
+    // The looping thumbnails have no controls, but they rest too while off screen
+    if (window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const resting = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (entry.intersectionRatio >= 0.6) entry.target.play().catch(() => {});
+            else entry.target.pause();
+        }), { threshold: [0, 0.6] });
+        document.querySelectorAll("video[autoplay]").forEach(video => resting.observe(video));
+    }
 })();
