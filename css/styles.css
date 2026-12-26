@@ -657,13 +657,21 @@ html.intro-playing body {
 .intro-stage {
     width: min(760px, 100%);
     min-height: 16rem;
+    /* Room from the stage's left edge to the screen's right edge. The longest line,
+       tags included, is about 53em wide, so the type shrinks to fit it in that room. */
+    --line-room: calc(50vw + min(380px, 50vw - 24px) - 24px);
+    --intro-size: clamp(0.8rem, var(--line-room) / 54, 1.1rem);
 }
 
 .intro-line {
+    /* A line with its tags may run past the stage, so it doesn't wrap and then
+       jump back onto one line when the tags disappear */
+    width: max-content;
+    max-width: var(--line-room);
     margin-bottom: 1.25rem;
     font-family: var(--font-code);
     font-variant-ligatures: normal;
-    font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+    font-size: var(--intro-size);
     line-height: 1.6;
     color: #EEEEEE;
     transition: font-size 0.3s ease;
@@ -692,7 +700,7 @@ html.intro-playing body {
 
 .intro-p.rendered {
     font-family: var(--font-code);
-    font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+    font-size: var(--intro-size);
     color: var(--od-punct);
 }
 
