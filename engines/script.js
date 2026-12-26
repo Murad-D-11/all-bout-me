@@ -160,3 +160,45 @@ document.addEventListener("DOMContentLoaded", function () {
 
     setTimeout(next, 3500);
 })();
+
+// "click to go home" (every page but the home page)
+// A hand-scrawled arrow and smiley beside the logo, pointing out that it leads home.
+(function () {
+    const logo = document.querySelector(".logo-link");
+    const last = window.location.pathname.split("/").pop();
+    if (!logo || last === "" || last === "index.html" || document.getElementById("typed-name")) {
+        return;
+    }
+
+    const font = document.createElement("link");
+    font.rel = "stylesheet";
+    font.href = "https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap";
+    document.head.appendChild(font);
+
+    const hint = document.createElement("a");
+    hint.className = "home-hint";
+    hint.href = logo.getAttribute("href");
+    // the logo next to it is the same link, so keyboards and screen readers skip this one
+    hint.tabIndex = -1;
+    hint.setAttribute("aria-hidden", "true");
+    hint.innerHTML = `
+        <svg class="chalk-texture" width="0" height="0">
+            <filter id="chalk" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="7" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4.5 0 0 0 3.1" result="grain"/>
+                <feComposite in="rough" in2="grain" operator="in"/>
+            </filter>
+        </svg>
+        <svg class="arrow" viewBox="0 0 60 30">
+            <path d="M57 23 C50 27 41 21 38 17 S28 9 21 14 Q15 17 4 13"/>
+            <path d="M13 4 C10 8 8 10 3 13 Q9 15 15 24"/>
+        </svg>
+        <span>click to go home</span>
+        <svg class="smiley" viewBox="0 0 32 32">
+            <path d="M19 3 C9 1 2 9 3 17 C4 27 14 31 22 28 C30 24 31 14 27 8 C24 4 20 3 15 4"/>
+            <path d="M11 11 l1 3 M20 10 q2 1 0 3"/>
+            <path d="M8 19 C11 25 19 26 25 17"/>
+        </svg>`;
+    logo.after(hint);
+})();

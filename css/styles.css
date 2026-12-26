@@ -1398,3 +1398,32 @@ h2.project-title {
 }
 
 .portfolio .portfolio-return { margin-top: 1.25rem; font-size: 0.9rem; }
+
+/* "click to go home": drawn badly on purpose (engines/script.js) */
+.home-hint {
+    position: absolute;
+    left: 140px;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transform: translateY(-40%) rotate(-3deg);
+    font-family: 'Gochi Hand', 'Comic Sans MS', cursive;
+    font-size: 1.5rem;
+    white-space: nowrap;
+    color: #F4F2E9;                 /* chalk */
+    filter: url(#chalk);
+}
+
+.home-hint .chalk-texture { position: absolute; }
+
+.home-hint svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.home-hint .arrow { width: 58px; height: 30px; stroke-width: 2.8; }
+.home-hint .smiley { width: 30px; height: 30px; stroke-width: 2.6; transform: rotate(9deg); }
+
+/* on a phone the logo is centred on its own row, so the scrawl sits to its right */
+@media (max-width: 640px) {
+    .home-hint { left: calc(50% + 44px); top: 26px; gap: 0.2rem; font-size: 0.85rem; }
+    .home-hint .arrow { width: 22px; height: 16px; }
+    .home-hint .smiley { width: 16px; height: 16px; }
+}
