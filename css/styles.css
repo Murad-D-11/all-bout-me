@@ -1603,3 +1603,106 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
 .folded .fold-rest { display: inline; }
 .folded > .fn-body,
 .folded > .code-line:last-child { display: none; }
+
+/* Blogs: the list, and a post's own page */
+.post .project-title { margin: 0 0 0.35rem; }
+.post .project-title a { color: inherit; text-decoration: none; }
+.post .project-title a:hover,
+.post .project-title a:focus-visible { color: #FFD369; text-decoration: underline; }
+.post-tags { margin: 0.4rem 0 0; font: 0.8rem var(--font-code); color: var(--od-punct); }
+
+.article { max-width: 44rem; margin: 0 auto; }
+.article-back { font-family: var(--font-code); font-size: 0.9rem; }
+.article header .post-date { margin: 0.5rem 0 0; }
+
+.article-body {
+    margin-top: 1.75rem;
+    font: 400 1.1rem/1.75 'Prompt', system-ui, sans-serif;
+    color: #EEEEEE;
+}
+
+.article-body > p { margin: 0 0 1.1rem; }
+
+.article-code {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    background: var(--navbar-bg);
+    border-left: 3px solid #FFD369;
+    font: 0.9rem/1.6 var(--font-code);
+}
+
+.article-body figure { margin: 1.5rem 0; }
+.article-body img { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: cover; }
+.article-body figcaption { margin-top: 0.4rem; font: 0.8rem var(--font-code); color: var(--od-punct); }
+
+.article-body blockquote {
+    margin: 1.75rem 0 0;
+    font: italic 400 1.6rem/1.35 'Instrument Serif', Georgia, serif;
+    color: #FFD369;
+}
+
+.tag-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0.25rem; }
+
+.tag-filter button {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--od-guide);
+    background: none;
+    font: 0.85rem var(--font-code);
+    color: var(--od-punct);
+    cursor: pointer;
+}
+
+.tag-filter button:hover,
+.tag-filter button:focus-visible { border-color: #FFD369; color: #EEEEEE; }
+
+.tag-filter button[aria-pressed="true"] { border-color: #FFD369; background: #FFD369; color: #1b1f27; }
+
+/* .post sets display, which would otherwise override the hidden attribute */
+.post[hidden] { display: none; }
+
+/* Stickers slapped onto a post's heading */
+.post-stickers { float: right; display: flex; gap: 0.75rem; margin: 0 0 0.75rem 1rem; }
+.post-stickers .sticker { width: 6.5rem; height: auto; }
+.post-stickers .sticker + .sticker { rotate: 4deg; }
+/* The official logo is shown as supplied: whole, on white, not tilted */
+.post-stickers .sticker.uw-logo { width: auto; height: 6.5rem; aspect-ratio: auto; background: #fff; object-fit: contain; rotate: none; }
+.article .into-code { clear: both; }
+
+@media (max-width: 699px) {
+    .post-stickers { float: none; margin: 0.5rem 0 1rem; }
+    .post-stickers .sticker { width: 5rem; }
+    .post-stickers .sticker.uw-logo { width: auto; height: 5rem; }
+}
+
+/* "all posts": a square button, matching the tag filter */
+.article-back .text-link {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid #FFD369;
+    color: #FFD369;
+    text-decoration: none;
+}
+
+.article-back .text-link:hover,
+.article-back .text-link:focus-visible { background: #FFD369; color: #1b1f27; }
+
+/* Chalk scrawl under the posts, in the same hand as "click to go home" */
+.chalk-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin: 2.5rem 0 1rem;
+    font-family: 'Gochi Hand', 'Comic Sans MS', cursive;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: #F4F2E9;
+    text-align: center;
+    filter: url(#chalk);
+}
+
+.chalk-note p { margin: 0; rotate: -2deg; }
+.chalk-note svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.chalk-note .goose-doodle { width: 5rem; height: 4rem; stroke-width: 2.6; rotate: -5deg; }
+.chalk-note .wink { width: 2.6rem; height: 2.6rem; stroke-width: 2.4; rotate: 10deg; }
