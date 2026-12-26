@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         name.classList.add("ready");
-        document.querySelectorAll(".i-am, .into-code").forEach(element => element.classList.add("drawn"));
+        document.querySelectorAll(".i-am").forEach(element => element.classList.add("drawn"));
         return;
     }
 
@@ -86,23 +86,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             for (const char of text) {
                 piece.textContent += char;
-                await wait(60);
+                await wait(30);
             }
         }
 
-        await wait(600);
+        await wait(300);
         line.classList.add("rendering");     // syntax fades out
-        await wait(400);
+        await wait(300);
         line.remove();
         name.classList.remove("pending");    // name appears in its page font
-        document.querySelectorAll(".i-am, .into-code").forEach(element => element.classList.add("drawn"));
+        document.querySelectorAll(".i-am").forEach(element => element.classList.add("drawn"));
     }
 
     // While the intro is up, wait for it to finish before typing
     if (document.documentElement.classList.contains("intro-playing")) {
-        document.addEventListener("intro:done", () => setTimeout(play, 500), { once: true });
+        document.addEventListener("intro:done", () => setTimeout(play, 200), { once: true });
     } else {
-        setTimeout(play, 250);
+        setTimeout(play, 150);
     }
 })();
 
@@ -201,4 +201,55 @@ document.addEventListener("DOMContentLoaded", function () {
             <path d="M8 19 C11 25 19 26 25 17"/>
         </svg>`;
     logo.after(hint);
+})();
+
+// Code folding: click a block's opening line to collapse it, like in an editor
+(function () {
+    const blocks = [...document.querySelectorAll(".fn-block")];
+
+    function set(block, folded) {
+        block.classList.toggle("folded", folded);
+        block.querySelector(".fold").setAttribute("aria-expanded", String(!folded));
+    }
+
+    blocks.forEach(block => {
+        const line = block.querySelector(":scope > .code-line");
+        if (!line || !block.querySelector(":scope > .fn-body")) {
+            return;
+        }
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fold";
+        button.append(...line.childNodes);
+
+        const rest = document.createElement("span");    // shown only while folded
+        rest.className = "fold-rest";
+        rest.textContent = " \u2026 }";
+        button.appendChild(rest);
+
+        line.removeAttribute("aria-hidden");
+        line.appendChild(button);
+        set(block, false);
+        button.addEventListener("click", () => set(block, !block.classList.contains("folded")));
+    });
+
+    const folded = () => blocks.filter(block => block.classList.contains("folded"));
+
+    // A link into a folded block opens it first
+    function reveal(hash) {
+        folded().filter(block => block.id && "#" + block.id === hash).forEach(block => set(block, false));
+    }
+
+    document.addEventListener("click", event => {
+        const link = event.target.closest("a[href*='#']");
+        if (link) {
+            reveal(link.hash);
+        }
+        // The easter eggs move everything on the page around, so everything has to be there
+        if (event.target.closest("#secret, #physics-demo")) {
+            folded().forEach(block => set(block, false));
+        }
+    }, true);
+    window.addEventListener("hashchange", () => reveal(location.hash));
 })();

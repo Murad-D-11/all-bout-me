@@ -761,18 +761,12 @@ html.intro-playing body {
     margin-right: 0.25em;
 }
 
-/* The step from plain text into code: a rule that draws itself once the name is in */
+/* The step from plain text into code */
 .into-code {
     height: 1px;
     margin: 2.25rem 0 0;
     border: 0;
     background: linear-gradient(90deg, rgba(171, 178, 191, 0.5), var(--od-guide) 60%, transparent);
-    transform-origin: left;
-    transition: transform 0.9s ease 0.3s;
-}
-
-.js .into-code:not(.drawn) {
-    transform: scaleX(0);           /* script.js adds .drawn when the name appears */
 }
 
 /* Hidden from the first paint; script.js adds .drawn when the name appears */
@@ -831,31 +825,110 @@ html.intro-playing body {
     color: #EEEEEE;
 }
 
-/* Photo above the text on phones, beside it on wider screens */
-.story {
+/* About me: one stage per row, each marked by a sticker */
+.stage {
     display: grid;
-    gap: 1.25rem 2rem;
-    align-items: center;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0 1.75rem;
+    align-items: start;
+    margin-top: 2.25rem;
 }
 
-.story .media {
-    width: min(100%, 280px);
+.stage .comment-head { margin: 0 0 0.75rem; }
+.stage .contents-text { margin: 0; }
+
+/* Slapped on: white die-cut edge, square corners, a slight tilt each way */
+.sticker {
+    width: 9rem;
+    aspect-ratio: 1;
+    border: 6px solid #F4F1E8;
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+    background: var(--navbar-bg);
+    rotate: -4deg;
 }
 
-.story .media-slot,
-.story .media > img {
-    aspect-ratio: 4 / 5;
+.stage:nth-of-type(even) .sticker { rotate: 3deg; }
+
+.sticker img,
+.sticker .art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.story .contents-text {
+.sticker .art-tags {
+    display: grid;
+    place-items: center;
+    background: #FFD369;
+    color: #1b1f27;
+    font: 700 2.6rem var(--font-code);
+}
+
+/* The standing frame from my sprite sheet (128px square, 32px tiles), at 3x */
+.sticker .art-hero {
+    background: url("../images/platformer_sprites.png") 0 -192px / 384px 384px no-repeat;
+    width: 96px;
+    height: 96px;
+    margin: calc(50% - 48px);
+    image-rendering: pixelated;
+}
+
+.sticker .art-physics {
+    background: url("../images/shots/physics-castle.jpg") 23% 23% / 170% no-repeat;
+}
+
+/* An old photo, dated so nobody takes it for a current one */
+.snapshot {
+    float: right;
+    width: clamp(120px, 34%, 210px);
+    margin: 0.25rem 0 0.75rem 1.25rem;
+    padding: 6px 6px 0;
+    background: #F4F1E8;
+    rotate: 2deg;
+}
+
+.snapshot img { display: block; width: 100%; height: auto; }
+
+/* A sticker with its caption written on the white edge below the picture */
+.sticker.captioned {
+    aspect-ratio: auto;
     margin: 0;
+    background: #F4F1E8;
 }
 
-@media (min-width: 700px) {
-    .story {
-        grid-template-columns: 280px minmax(0, 1fr);
-    }
+.sticker.captioned img { height: auto; aspect-ratio: 1; }
+
+.snapshot figcaption strong,
+.captioned figcaption strong { display: block; margin-bottom: 0.15rem; }
+
+.snapshot figcaption,
+.captioned figcaption {
+    line-height: 1.35;
+    padding: 0.4rem 0.2rem;
+    color: #1b1f27;
+    font: 0.75rem var(--font-code);
+    text-align: center;
 }
+
+@media (max-width: 699px) {
+    .stage { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .sticker { width: 6.5rem; }
+    /* No room to wrap text beside the old photo: it goes under the paragraph */
+    .stage-text { display: flex; flex-direction: column; }
+    .snapshot { order: 1; align-self: center; width: min(80%, 220px); margin: 1rem 0 0; }
+    .sticker .art-hero { width: 64px; height: 64px; margin: calc(50% - 32px); background-position: 0 -128px; background-size: 256px 256px; }
+}
+
+/* Who I am, straight under the name: one plain paragraph with room to breathe */
+.lead {
+    margin: 2.25rem 0 1.25rem;
+    max-width: 46rem;
+    font: 400 clamp(1.05rem, 2.6vw, 1.3rem)/1.7 'Prompt', system-ui, sans-serif;
+    color: #EEEEEE;
+}
+
+.lead p { margin: 0; }
 
 .text-link {
     color: var(--od-function);
@@ -1499,3 +1572,34 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
     .home-hint .arrow { width: 22px; height: 16px; }
     .home-hint .smiley { width: 16px; height: 16px; }
 }
+
+/* Code folding: the opening line of a block is a button */
+.fold {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* The gutter arrow */
+.fold::before {
+    content: "\25BE";
+    position: absolute;
+    right: 100%;
+    padding-right: 0.6em;
+}
+
+.folded .fold::before { content: "\25B8"; }
+
+.code-page .fn-block > .code-line:has(.fold:hover),
+.code-page .fn-block > .code-line:has(.fold:focus-visible),
+.code-page .fn-block.folded > .code-line:first-child { opacity: 1; }
+
+.fold-rest { display: none; }
+.folded .fold-rest { display: inline; }
+.folded > .fn-body,
+.folded > .code-line:last-child { display: none; }

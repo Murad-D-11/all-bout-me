@@ -20,8 +20,8 @@
         { tag: "p", cls: "builds", text: "I build physics engines, games, web apps, Minecraft mods and more!" }
     ];
 
-    const TAG_DELAY = 22;    // ms per character of markup
-    const TEXT_DELAY = 40;   // ms per character of text
+    const TAG_DELAY = 10;    // ms per character of markup
+    const TEXT_DELAY = 20;   // ms per character of text
 
     const overlay = document.createElement("div");
     overlay.className = "intro";
@@ -85,13 +85,13 @@
         await type(span("tok-var", close), tag, TAG_DELAY);
         await type(span("tok-punct", close), ">", TAG_DELAY);
 
-        await wait(350);
+        await wait(200);
         line.classList.add("rendering");     // tags fade out
-        await wait(250);
+        await wait(180);
         open.remove();
         close.remove();
         line.classList.add("rendered");      // text takes its page style
-        await wait(350);
+        await wait(180);
     }
 
     function finish() {
@@ -121,14 +121,14 @@
     document.addEventListener("keydown", onKey);
 
     (async function () {
-        await wait(300);
+        await wait(150);
         for (const line of LINES) {
             if (finished) {
                 return;
             }
             await playLine(line);
         }
-        await wait(1100);
+        await wait(600);
         finish();
     })();
 })();
