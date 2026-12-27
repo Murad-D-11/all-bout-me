@@ -1799,3 +1799,8 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
         clip-path: inset(0);
     }
 }
+
+/* Five links have to share one row on a phone */
+@media (max-width: 600px) {
+    .navbar { --navbar-font: min(1rem, 3.1vw); gap: min(14px, 2.2vw); padding-inline: 8px; }
+}
