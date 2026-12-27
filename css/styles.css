@@ -1766,3 +1766,12 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
 .post-list .post:nth-child(even of .post:not([hidden])) { background: rgb(255 255 255 / 0.05); }
 .post-list .post:hover,
 .post-list .post:focus-within { background: rgb(255 211 105 / 0.08) !important; }
+
+/* The typed cout line takes no room of its own, so a long one wrapping can't
+   resize the header and bounce the photo */
+.greet-output { position: relative; }
+.greet-output .cout-line { position: absolute; top: 50%; left: 0; width: 100%; margin: 0; translate: 0 -50%; }
+
+@media (max-width: 640px) {
+    .greet-output .cout-line { font-size: 0.8rem; line-height: 1.4; }
+}
