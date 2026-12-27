@@ -1,34 +1,34 @@
 {
   "solved": {
-    "all": 96,
-    "easy": 37,
+    "all": 97,
+    "easy": 38,
     "medium": 57,
     "hard": 2
   },
   "total": {
-    "all": 4152,
-    "easy": 982,
-    "medium": 2166,
-    "hard": 1004
+    "all": 4156,
+    "easy": 983,
+    "medium": 2168,
+    "hard": 1005
   },
-  "acceptance": 34.9,
-  "ranking": 1815467,
+  "acceptance": 35.2,
+  "ranking": 1801793,
   "contestRating": null,
   "languages": [
     {
       "name": "C++",
-      "solved": 95
+      "solved": 96
     },
     {
       "name": "Java",
-      "solved": 1
-    },
-    {
-      "name": "MySQL",
-      "solved": 1
+      "solved": 2
     },
     {
       "name": "Python3",
+      "solved": 2
+    },
+    {
+      "name": "MySQL",
       "solved": 1
     }
   ],
@@ -80,7 +80,7 @@
     "fundamental": [
       {
         "name": "Array",
-        "solved": 50
+        "solved": 51
       },
       {
         "name": "String",
@@ -100,7 +100,7 @@
       }
     ]
   },
-  "activeDays": 75,
+  "activeDays": 76,
   "streak": 43,
   "calendar": {
     "1785283200": 5,
@@ -177,7 +177,8 @@
     "1797897600": 1,
     "1797984000": 4,
     "1798070400": 2,
-    "1798156800": 6
+    "1798156800": 6,
+    "1798243200": 4
   },
-  "updated": "2026-12-26"
+  "updated": "2026-12-27"
 }
