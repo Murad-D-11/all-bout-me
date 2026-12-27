@@ -128,7 +128,7 @@
             }
             await playLine(line);
         }
-        await wait(600);
+        await wait(2000);      // time to read the finished lines
         finish();
     })();
 })();
