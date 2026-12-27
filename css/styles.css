@@ -1770,8 +1770,9 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
 /* The typed cout line takes no room of its own, so a long one wrapping can't
    resize the header and bounce the photo */
 .greet-output { position: relative; }
-.greet-output .cout-line { position: absolute; top: 50%; left: 0; width: 100%; margin: 0; translate: 0 -50%; }
+.greet-output .cout-line { position: absolute; top: 50%; left: 0; width: max-content; margin: 0; translate: 0 -50%; }
 
 @media (max-width: 640px) {
-    .greet-output .cout-line { font-size: 0.8rem; line-height: 1.4; }
+    /* Phones are too narrow for one line, so there it wraps inside the name's width */
+    .greet-output .cout-line { width: 100%; font-size: 0.8rem; line-height: 1.4; }
 }
