@@ -1776,3 +1776,26 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
     /* Phones are too narrow for one line, so there it wraps inside the name's width */
     .greet-output .cout-line { width: 100%; font-size: 0.8rem; line-height: 1.4; }
 }
+
+/* With a mouse, a video's bar slides up over the foot of the picture when it's wanted.
+   Touch screens have nothing to hover with, so there it stays put underneath. */
+@media (hover: hover) {
+    figure:has(> video + .player) { position: relative; }
+
+    figure > video + .player {
+        position: absolute;     /* no "top": it starts just under the video... */
+        left: 0;
+        right: 0;
+        translate: 0 0;         /* ...where it waits, clipped away to nothing */
+        clip-path: inset(0 0 100% 0);
+        z-index: 1;
+        background: rgb(27 31 39 / 0.85);
+        transition: translate 0.25s ease, clip-path 0.25s ease;
+    }
+
+    figure:hover > video + .player,
+    figure > video + .player:has(:focus-visible) {
+        translate: 0 -100%;     /* up by its own height, out of the picture's bottom edge */
+        clip-path: inset(0);
+    }
+}
