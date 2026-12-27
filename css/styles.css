@@ -1706,3 +1706,35 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
 .chalk-note svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .chalk-note .goose-doodle { width: 5rem; height: 4rem; stroke-width: 2.6; rotate: -5deg; }
 .chalk-note .wink { width: 2.6rem; height: 2.6rem; stroke-width: 2.4; rotate: 10deg; }
+
+/* Phones */
+@media (max-width: 640px) {
+    /* Photo and name share a row; "I am a ..." gets the full width below, on one line,
+       so the shuffling letters can't push it onto another */
+    .with-avatar { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0.75rem; }
+    .with-avatar .greet-line { display: contents; }
+    .with-avatar .greet-output { grid-column: 2; }
+    .with-avatar .i-am { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; font-size: min(5.6vw, 1.7rem); }
+
+    .contact-card { flex-wrap: nowrap; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+    .contact-card .avatar { width: 7.5rem; }
+    .contact-links { gap: 0.4rem; }
+    .contact-card .project-links { gap: 0; }
+}
+
+/* About me on phones: a thumbnail beside each heading, and the two photos as a pair */
+@media (max-width: 699px) {
+    .stage { grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem 0.9rem; align-items: center; }
+    .stage .stage-text { display: contents; }
+    .stage .sticker { grid-area: 1 / 1; width: 4rem; border-width: 3px; }
+    .stage .comment-head { grid-area: 1 / 2; margin: 0; }
+    .stage .contents-text { grid-area: 2 / 1 / auto / -1; }
+    .stage .sticker .art-tags { font-size: 1.2rem; }
+    .stage .sticker .art-hero { width: 48px; height: 48px; margin: calc(50% - 24px); background-position: 0 -96px; background-size: 192px 192px; }
+
+    /* "How it started": text first, then the book and the photo side by side */
+    .stage:has(.snapshot) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .stage:has(.snapshot) .comment-head { grid-area: 1 / 1 / auto / -1; }
+    .stage:has(.snapshot) .sticker { grid-area: 3 / 1; width: auto; margin: 0; border-width: 5px; }
+    .stage:has(.snapshot) .snapshot { grid-area: 3 / 2; width: auto; margin: 0; }
+}
