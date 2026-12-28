@@ -1157,8 +1157,9 @@ h2.project-title {
     .lc-topics dd { border-top: 0; padding-top: 0; }
 }
 
-/* Four links no longer fit beside the logo on narrow screens: logo gets its own row */
-@media (max-width: 640px) {
+/* The links, logo and "click to go home" no longer fit in one row on narrower
+   screens (tablets, square monitors): the logo gets its own row */
+@media (max-width: 999px) {
     :root {
         --navbar-h: 100px;
     }
@@ -1566,11 +1567,23 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
 .home-hint .arrow { width: 58px; height: 30px; stroke-width: 2.8; }
 .home-hint .smiley { width: 30px; height: 30px; stroke-width: 2.6; transform: rotate(9deg); }
 
-/* on a phone the logo is centred on its own row, so the scrawl sits to its right */
+/* where the logo is centred on its own row, the scrawl sits to its right */
+@media (max-width: 999px) {
+    .home-hint { left: calc(50% + 50px); top: 26px; font-size: 1.2rem; }
+    .home-hint .arrow { width: 36px; height: 22px; }
+    .home-hint .smiley { width: 22px; height: 22px; }
+}
+
+/* and shrinks on a phone */
 @media (max-width: 640px) {
-    .home-hint { left: calc(50% + 44px); top: 26px; gap: 0.2rem; font-size: 0.85rem; }
+    .home-hint { left: calc(50% + 44px); gap: 0.2rem; font-size: 0.85rem; }
     .home-hint .arrow { width: 22px; height: 16px; }
     .home-hint .smiley { width: 16px; height: 16px; }
+}
+
+@media (max-width: 359px) {
+    .home-hint { left: calc(50% + 36px); font-size: 0.72rem; }
+    .home-hint .arrow { width: 18px; }
 }
 
 /* Code folding: the opening line of a block is a button */
@@ -1804,3 +1817,32 @@ section[id] { scroll-margin-top: calc(var(--navbar-h) + 12px); }
 @media (max-width: 600px) {
     .navbar { --navbar-font: min(1rem, 3.1vw); gap: min(14px, 2.2vw); padding-inline: 8px; }
 }
+
+/* Milestone card on a post: hover it for confetti */
+.milestone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 22rem);
+    margin: 1.75rem auto;
+    padding: 1.25rem 1rem 0.9rem;
+    border: 2px solid #FFD369;
+    background: var(--navbar-bg);
+    color: #EEEEEE;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.milestone:hover,
+.milestone:focus-visible { transform: translateY(-4px) rotate(-1deg); }
+
+.milestone-count { font: 400 5rem/1 'Instrument Serif', Georgia, serif; color: #FFD369; }
+.milestone-label { font: 1rem var(--font-code); }
+.milestone-split { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 0.75rem; font: 0.9rem var(--font-code); }
+.milestone .easy { color: #2dbdb6; }
+.milestone .medium { color: #FFB800; }
+.milestone .hard { color: #ef4743; }
+.milestone-hint { margin-top: 0.75rem; font: 0.75rem var(--font-code); color: var(--od-punct); }
+
+/* The confetti falls over the page without getting in the way */
+.confetti { position: fixed; top: 0; left: 0; z-index: 20; pointer-events: none; }
