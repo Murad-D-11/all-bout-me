@@ -253,3 +253,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }, true);
     window.addEventListener("hashchange", () => reveal(location.hash));
 })();
+
+// A link to a project (from a README or my resume) opens its portfolio write-up too
+(function () {
+    function open() {
+        const project = document.getElementById(location.hash.slice(1));
+        const writeUp = project && project.querySelector("details.portfolio");
+        if (writeUp) {
+            writeUp.open = true;
+        }
+    }
+    window.addEventListener("hashchange", open);
+    open();
+})();
+
