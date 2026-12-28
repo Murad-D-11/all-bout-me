@@ -2,6 +2,8 @@
 
 My personal website: **[dashdamirovmurad.com](https://dashdamirovmurad.com)**
 
+**[Portfolio write-up](https://dashdamirovmurad.com/projects.html#all_bout_me)** on my website.
+
 A static site in plain HTML, CSS and JavaScript, styled like a code editor, with no framework or build step. It is hosted on GitHub Pages.
 
 ## What's on it
