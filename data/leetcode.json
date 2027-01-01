@@ -1,8 +1,8 @@
 {
   "solved": {
-    "all": 102,
+    "all": 106,
     "easy": 39,
-    "medium": 61,
+    "medium": 65,
     "hard": 2
   },
   "total": {
@@ -11,21 +11,21 @@
     "medium": 2168,
     "hard": 1006
   },
-  "acceptance": 37.6,
-  "ranking": 1730015,
+  "acceptance": 38.8,
+  "ranking": 1673833,
   "contestRating": null,
   "languages": [
     {
       "name": "C++",
-      "solved": 101
-    },
-    {
-      "name": "Java",
-      "solved": 10
+      "solved": 105
     },
     {
       "name": "Python3",
-      "solved": 10
+      "solved": 14
+    },
+    {
+      "name": "Java",
+      "solved": 13
     },
     {
       "name": "MySQL",
@@ -44,7 +44,7 @@
       },
       {
         "name": "Union-Find",
-        "solved": 4
+        "solved": 5
       },
       {
         "name": "Trie",
@@ -57,38 +57,38 @@
     ],
     "intermediate": [
       {
-        "name": "Depth-First Search",
-        "solved": 21
+        "name": "Breadth-First Search",
+        "solved": 25
       },
       {
-        "name": "Breadth-First Search",
-        "solved": 21
+        "name": "Depth-First Search",
+        "solved": 23
       },
       {
         "name": "Binary Search",
         "solved": 17
       },
       {
-        "name": "Math",
+        "name": "Tree",
         "solved": 14
       },
       {
-        "name": "Tree",
-        "solved": 13
+        "name": "Math",
+        "solved": 14
       }
     ],
     "fundamental": [
       {
         "name": "Array",
-        "solved": 56
+        "solved": 57
       },
       {
         "name": "String",
-        "solved": 15
+        "solved": 16
       },
       {
         "name": "Matrix",
-        "solved": 11
+        "solved": 12
       },
       {
         "name": "Sorting",
@@ -100,9 +100,10 @@
       }
     ]
   },
-  "activeDays": 80,
+  "activeDays": 82,
   "streak": 43,
   "calendar": {
+    "1798761600": 3,
     "1785283200": 5,
     "1786752000": 1,
     "1786838400": 7,
@@ -182,7 +183,8 @@
     "1798329600": 4,
     "1798416000": 15,
     "1798502400": 1,
-    "1798588800": 20
+    "1798588800": 20,
+    "1798675200": 12
   },
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
